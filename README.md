@@ -104,6 +104,34 @@ Definição dos valores: `total_without_vat` = `quantity` x `unit_price` - `disc
 - Os atributos apresentados são uma proposta e devem ser ajustados ao esquema da base de dados operacional.
 
 
+## Validação do modelo face às análises do enunciado
+
+Para cada uma das 10 análises indicadas no enunciado, as colunas necessárias existem no modelo. As medidas estão em `FactInvoices` (lidas pela view `vwFactInvoicesAll`) e os restantes atributos nas dimensões. Os valores monetários usam as colunas `_eur`.
+
+| # | Medidas (facto) | Filtros e níveis de análise (dimensão.atributo) | Cobertura |
+|---|---|---|---|
+| 1 | `total_with_vat_eur` | `DimDate.year` = 2025 e `DimDate.semester` = 1; `DimCustomers.zone`; `DimProducts.category` | Sim |
+| 2 | `freight_eur` | `DimDate.year_month` = 2025-02; `DimCustomers.city`; `DimProducts.family` | Sim (o frete está rateado por linha) |
+| 3 | `quantity` | `DimDate.year` = 2025 e `DimDate.quarter` = 1; `DimProducts.supplier`; `DimEmployees.name` | Sim |
+| 4 | `total_without_vat_eur`, `vat_amount_eur` | `DimDate.year` = 2025; `DimCustomers.name`; `DimEmployees.name` | Sim |
+| 5 | `total_with_vat_eur` | `DimDate.year` = 2025 e `DimDate.is_last_day_of_month` = 1; hierarquia `DimProducts.category` > `product_name` | Sim |
+| 6 | `total_with_vat_eur` | `DimDate.year_week` = 2025-S06; `DimCustomers.zone` = Norte; hierarquia `DimProducts.family` > `product_name` | Sim |
+| 7 | `quantity` | `DimDate.year` = 2025 e `DimDate.four_month_period` = 1; `DimCustomers.name`; `DimProducts.product_name`; roll up em `DimCustomers.customer_type` | Sim, se existir `customer_type` na origem |
+| 8 | `vat_amount_eur` | `DimDate.year` = 2025 e `DimDate.season` = primavera; `DimCustomers.city`; `DimProducts.family` | Sim |
+| 9 | `total_without_vat_eur` (sem `freight_eur`, que é uma coluna à parte) | `DimCustomers.name` com roll up em `DimCustomers.zone`; `DimDate.month` com roll up em `DimDate.quarter` (2025); `DimProducts.category` em Ar, Cordas, Membranas | Sim |
+| 10 | `total_with_vat_eur`, `quantity` | `DimDate.is_weekend` = 1, `DimDate.year` = 2025 e `DimDate.quarter` = 2; `DimProducts.family` em Acessórios, Amplificadores, Teclados; hierarquia `DimProducts.supplier_zone` > `supplier`; hierarquia `DimCustomers.zone` > `name` | Sim |
+
+Pontos que dependem de definições do modelo:
+- **Sem IVA e sem frete (análises 4 e 9):** `total_without_vat` = `quantity` x `unit_price` - `discount`, sem IVA e sem frete. Por isso responde diretamente a estas análises.
+- **Semana 6 (análise 6):** `year_week` junta o ano à semana ISO, para não misturar semanas de anos diferentes.
+- **Último dia do mês (análise 5):** `is_last_day_of_month` evita calcular a data na consulta.
+- **Primavera (análise 8):** `season` usa as datas astronómicas (20 de março a 20 de junho).
+- **Roll up apenas ao nível do tipo de cliente (análise 7) ou da zona (análise 9):** são níveis das hierarquias de `DimCustomers`. Como `customer_type`, `zone` e `city` são SCD Tipo 2, agrupa-se pela chave de negócio `customer_id` para um cliente contar uma só vez, mesmo com várias versões.
+- **Cliente e funcionário (análises 3, 4, 7, 9 e 10):** usam o nome (Tipo 1) e a chave de negócio, não a chave substituta.
+- **Moedas:** as análises usam `_eur`, por isso somam valores de moedas diferentes. Os valores `_local` só se somam filtrando por `currency_key`.
+
+As 10 análises à escolha ainda não estão definidas. Devem incidir sobre as hierarquias da secção 3 e ter graus de dificuldade diferentes.
+
 ## Arquitetura do armazém de dados
 
 Tecnologias: SQL Server (gerido em SSMS), SQL Server Integration Services (*Integration Services Project* no Visual Studio, SSDT) e Power BI. A organização do projeto segue a dos tutoriais das aulas: um projeto SSIS `DataMart` com uma *staging area* e um *data mart* criados por pacote, scripts SQL em ficheiros e parâmetros do projeto.
