@@ -1,0 +1,16 @@
+# Visual Studio - Temporary files and cache
+.vs/
+*.vsidx
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio - User-specific settings
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# SSIS - User-specific settings
+*.dtproj.user
