@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0"?>
 <DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
-  DTS:ObjectName="(local).MR_StagingArea"
+  DTS:ObjectName="MR_StagingArea"
   DTS:DTSID="{F580CCB9-A307-4D48-B8FC-C23C457213A5}"
   DTS:CreationName="OLEDB">
   <DTS:PropertyExpression
