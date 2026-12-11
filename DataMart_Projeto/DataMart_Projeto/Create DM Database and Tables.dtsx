@@ -1,19 +1,28 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/11/2026 12:54:55 PM"
+  DTS:CreationDate="12/11/2026 12:50:28 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="MARIC1603"
   DTS:CreatorName="MARIC1603\maria"
-  DTS:DTSID="{37B3454E-DC11-40BF-BF3A-5BC00FA925F6}"
+  DTS:DTSID="{70E032CD-DF9D-46C7-96EE-3A67CF28A413}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="Create DM Database and Tables"
   DTS:PackageType="5"
-  DTS:VersionGUID="{C820CC3D-51C7-4BE1-B6F0-92D7D809AED6}">
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{E71D419A-F1E9-44A3-8AA9-5667A01C10F1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
   <DTS:Executables />
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
