@@ -1,0 +1,27 @@
+﻿-- Staging Area: cópia da tabela de origem, sem transformações.
+-- Se já existir, os registos são limpos para permitir nova extração.
+IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'Suppliers')
+    CREATE TABLE [dbo].[Suppliers]
+    (
+    [number] numeric(10,0) NOT NULL,
+    [name] varchar(55) NOT NULL,
+    [phone] varchar(60) NOT NULL,
+    [contact] varchar(30) NOT NULL,
+    [address] varchar(55) NOT NULL,
+    [city] varchar(43) NOT NULL,
+    [zip_code] varchar(45) NOT NULL,
+    [taxpayer_number] varchar(20) NOT NULL,
+    [zone] numeric(5,0) NULL,
+    [type] varchar(20) NOT NULL,
+    [days_pay_invoices] numeric(3,0) NOT NULL,
+    [contact_position] varchar(15) NOT NULL,
+    [email] varchar(45) NOT NULL,
+    [nationality] varchar(20) NOT NULL,
+    [mobile] varchar(45) NOT NULL,
+    [create_date] date NOT NULL,
+    [create_time] time NOT NULL,
+    [last_update_date] date NOT NULL,
+    [last_update_time] time NOT NULL
+    )
+ELSE
+    TRUNCATE TABLE [dbo].[Suppliers]
