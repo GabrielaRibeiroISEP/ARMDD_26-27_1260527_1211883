@@ -4,7 +4,7 @@
   DTS:DTSID="{B92D4DDA-B92F-4CC8-85EE-E957EBA26661}"
   DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
   <DTS:PropertyExpression
-    DTS:Name="ConnectionString">@[$Project::ServerName]</DTS:PropertyExpression>
+    DTS:Name="ServerName">@[$Project::ServerName]</DTS:PropertyExpression>
   <DTS:ObjectData>
     <DTS:ConnectionManager
       DTS:ConnectionString="Data Source=(local);Initial Catalog=master;Integrated Security=True;TrustServerCertificate=True;Application Name=SSIS-DataMart_Projeto-{B92D4DDA-B92F-4CC8-85EE-E957EBA26661}(local).master1;" />
