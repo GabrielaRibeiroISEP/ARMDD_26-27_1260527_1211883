@@ -6,6 +6,7 @@ BEGIN
         [customer_id] [numeric](10,0) NOT NULL,
         [name] [nvarchar](100) NOT NULL,
         [customer_type] [nvarchar](50) NOT NULL,
+        [segment] [nvarchar](25) NOT NULL,
         [address] [nvarchar](200) NOT NULL,
         [city] [nvarchar](100) NOT NULL,
         [zone] [nvarchar](100) NOT NULL,
