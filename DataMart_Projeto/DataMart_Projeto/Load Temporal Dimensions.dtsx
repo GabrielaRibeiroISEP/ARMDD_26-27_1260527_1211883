@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Temporal Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="13"
-  DTS:VersionGUID="{B1FB919C-26CF-462B-ACB4-D722EDC16838}">
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{6E6E00C5-4CEC-46CB-8F6E-6D202C7FE825}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -71,7 +71,7 @@
       DTS:DTSID="{774C74A1-4D6B-4906-96A7-1018B6466E53}"
       DTS:ObjectName="CSV DimDate">
       <DTS:PropertyExpression
-        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\Files\\DimDate_AdicaoAtributos.csv"</DTS:PropertyExpression>
+        DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\Files\\DimDate_Final.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
@@ -81,7 +81,7 @@
           DTS:RowDelimiter=""
           DTS:TextQualifier="_x003C_none_x003E_"
           DTS:CodePage="1252"
-          DTS:ConnectionString="C:\Users\maria\Desktop\Mestrado Engenharia Dados\1ano_1semestre\ARMDD\Projeto\ARMDD_26-27_1260527_1211883\DataMart_Projeto\Files\DimDate_AdicaoAtributos.csv">
+          DTS:ConnectionString="C:\Users\maria\Desktop\Mestrado Engenharia Dados\1ano_1semestre\ARMDD\Projeto\ARMDD_26-27_1260527_1211883\DataMart_Projeto\Files\DimDate_Final.csv">
           <DTS:FlatFileColumns>
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -90,7 +90,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="PK_Date"
-              DTS:DTSID="{878A551F-5AB6-4FD2-9D3D-BE8ADC8A92EB}"
+              DTS:DTSID="{ACE4B0D6-457F-4C37-A3FE-9022D8625E37}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -99,7 +99,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Date_Name"
-              DTS:DTSID="{B71408B4-0437-4746-AC6A-85111C96F200}"
+              DTS:DTSID="{C20A39E6-84D4-40E9-9BFC-5A3FFBE9BAEF}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -108,7 +108,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Year"
-              DTS:DTSID="{4DFAA1F6-EE44-4A43-A91F-F82839DC3068}"
+              DTS:DTSID="{7DC1EB73-5916-4ACA-AD46-36F57E9C56B9}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -117,7 +117,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Year_Name"
-              DTS:DTSID="{385FE037-9FDC-4A65-840F-754F22296CE0}"
+              DTS:DTSID="{64EF72AB-FE84-4C39-B917-6CB2848D6621}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -126,7 +126,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Half_Year"
-              DTS:DTSID="{73418A8F-0A3E-4E3D-BB63-CF89909078F1}"
+              DTS:DTSID="{3E15D265-45A7-4450-85F4-68C9C752A81B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -135,7 +135,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Half_Year_Name"
-              DTS:DTSID="{BE029731-B1E2-41FC-9F9F-04EC4FD3FC11}"
+              DTS:DTSID="{F9462D26-007D-4D71-94AE-E7D91E20E352}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -144,7 +144,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Quarter"
-              DTS:DTSID="{40A4E049-0CA5-4464-8F73-A35813BF2CF3}"
+              DTS:DTSID="{6C19438B-660E-40F8-A37E-FBE0C6CB9C9D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -153,7 +153,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Quarter_Name"
-              DTS:DTSID="{4EB1F11C-5581-44E6-A760-DF036B4A73A7}"
+              DTS:DTSID="{854A52DD-58C4-43C8-AED3-8DDC64A65570}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -162,7 +162,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Trimester"
-              DTS:DTSID="{8599A01D-8616-4972-A01E-4A1EB217CC40}"
+              DTS:DTSID="{9339011A-D7EE-44D4-A1FC-BAD8B89A6DCE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -171,7 +171,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Trimester_Name"
-              DTS:DTSID="{D958E13F-F80C-4E0B-8392-5F9ED2097B2F}"
+              DTS:DTSID="{D912D7FC-10F1-4DFB-B78E-46A9D5BB4113}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -180,7 +180,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month"
-              DTS:DTSID="{4E559D73-42DD-4953-A7DC-A139D122DD3D}"
+              DTS:DTSID="{DB6A6841-8DCB-4439-90D7-4DD304BC0A42}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -189,7 +189,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Name"
-              DTS:DTSID="{AD669F04-CCDA-4267-B0AC-D151BE398F33}"
+              DTS:DTSID="{20BD955F-4C9F-42ED-AEC5-7D3D807174E5}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -198,7 +198,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days"
-              DTS:DTSID="{EF51D477-CB68-48FF-8022-0E63049E0C45}"
+              DTS:DTSID="{3D1BEA83-22D9-4AC8-9833-2B11C5773FE4}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -207,7 +207,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Name"
-              DTS:DTSID="{244F53D2-7FD2-43C0-98C9-3D4BECC17475}"
+              DTS:DTSID="{64842046-DCCF-473D-8237-47A16CFD6ADB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -216,7 +216,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Week"
-              DTS:DTSID="{B1A6A602-AC30-4D9C-8B73-040CED2C6850}"
+              DTS:DTSID="{691A038E-D463-47B4-9888-890B37A6E6A6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -225,7 +225,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Week_Name"
-              DTS:DTSID="{80017019-C500-45E7-A892-C1B4883CFE71}"
+              DTS:DTSID="{E63872F3-4ADB-441C-8EE8-F4ACCA5BE4A5}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -234,7 +234,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Year"
-              DTS:DTSID="{2EE5BFF7-5C45-4B0F-B485-EBF97E6BDE91}"
+              DTS:DTSID="{8047D4C6-7528-4D69-B1EE-94C3EF2938F7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -243,7 +243,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Year_Name"
-              DTS:DTSID="{F82793CF-D213-471B-9659-5BBD8EFD7A66}"
+              DTS:DTSID="{C667BA14-9DAB-47F1-9ABC-5A9690F5CC00}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -252,7 +252,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Half_Year"
-              DTS:DTSID="{DD6A831F-510E-44A0-B2CE-CEDC07C1A324}"
+              DTS:DTSID="{1F093AC1-9E5E-44FB-8874-905096CFBEE4}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -261,7 +261,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Half_Year_Name"
-              DTS:DTSID="{4E3F84A8-4061-4BC7-9D3D-4190FB7F534E}"
+              DTS:DTSID="{28DFA26E-CF4E-4B1E-9504-0CBE80168789}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -270,7 +270,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Trimester"
-              DTS:DTSID="{CFA8228E-F910-4568-9A01-71C351FB63E2}"
+              DTS:DTSID="{0C8E0F21-ADB8-45DB-8610-46EC94E97261}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -279,7 +279,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Trimester_Name"
-              DTS:DTSID="{9EF290F3-2C30-4880-B85F-B7B4DCFC5614}"
+              DTS:DTSID="{84190EC4-D573-4539-9C93-9CA5F0FFBF76}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -288,7 +288,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Quarter"
-              DTS:DTSID="{9DCC615A-06C4-44F8-8B5B-75335A4C3F56}"
+              DTS:DTSID="{E2A9364B-0552-4F52-AFB7-59363659E731}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -297,7 +297,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Quarter_Name"
-              DTS:DTSID="{EF27E060-CF0F-4EFD-88DB-470BD8A547DF}"
+              DTS:DTSID="{1BBEB2F5-3645-463D-8FC9-32C6FA8BA5C3}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -306,7 +306,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Month"
-              DTS:DTSID="{65F8C427-5E5D-48B2-9AC7-EB6464FE0D62}"
+              DTS:DTSID="{E3C4B714-C16B-4416-B69F-45A529C7DC19}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -315,7 +315,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Month_Name"
-              DTS:DTSID="{15E4F04D-5536-470F-B914-1C9FD659F080}"
+              DTS:DTSID="{575415BD-C9B0-4C44-A7D2-E7290BF49064}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -324,7 +324,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Ten_Days"
-              DTS:DTSID="{20BB433E-1A59-47B3-98CE-09DEC39A6D96}"
+              DTS:DTSID="{8CD299C7-6BE7-4069-9999-A54E1D357580}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -333,7 +333,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Ten_Days_Name"
-              DTS:DTSID="{5ACC9F76-93AE-4CF6-879B-B78991274278}"
+              DTS:DTSID="{30C524ED-C23A-4769-8D90-3B09FB56044A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -342,7 +342,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Week"
-              DTS:DTSID="{A499EBA3-16E6-44C4-9BA1-D3B35C53E718}"
+              DTS:DTSID="{02DB0B66-4832-4276-AECA-AF292D81A287}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -351,7 +351,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Day_Of_Week_Name"
-              DTS:DTSID="{D31623FB-0759-4322-AA09-EBB89D6E4E63}"
+              DTS:DTSID="{416097E3-C99D-41CC-8D78-471DEAF3F0C8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -360,7 +360,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Week_Of_Year"
-              DTS:DTSID="{A36D7CF1-E0B8-4B9B-9272-2519E705D514}"
+              DTS:DTSID="{EE4318F0-A664-475A-BCA7-7B73B95582B2}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -369,7 +369,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Week_Of_Year_Name"
-              DTS:DTSID="{67D1329A-6BAD-4493-B1B8-8BB57589AA92}"
+              DTS:DTSID="{56B94D5E-1C87-4B01-A453-E73738538C4A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -378,7 +378,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Year"
-              DTS:DTSID="{F3AAF1EC-3DBC-4377-8913-38EFB8B677B0}"
+              DTS:DTSID="{850DC3E4-0D87-402D-99EF-768E5559A0CA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -387,7 +387,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Year_Name"
-              DTS:DTSID="{87C501C8-ECF5-4FF7-9E4A-367CFCD43BF1}"
+              DTS:DTSID="{4B723350-B2A6-494F-B437-68AED5CAAD4B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -396,7 +396,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Half_Year"
-              DTS:DTSID="{E806B9CB-54D0-4AE1-B70C-0749718148A3}"
+              DTS:DTSID="{D1A9AD57-8A59-49FF-9B4D-3DE43119BA8B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -405,7 +405,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Half_Year_Name"
-              DTS:DTSID="{F6C71741-4B9C-4E19-A4FD-DA46CD96DB1A}"
+              DTS:DTSID="{97A9F77F-7038-4DB0-9F07-E920814EB0A1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -414,7 +414,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Trimester"
-              DTS:DTSID="{E13B0CFC-86DB-4D38-85CB-1FBE8DB3F94A}"
+              DTS:DTSID="{A32B96BF-7B90-49F6-990F-D256B1FC8E4D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -423,7 +423,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Trimester_Name"
-              DTS:DTSID="{75B459CB-8486-4B76-805D-99370BD1AFF6}"
+              DTS:DTSID="{7087E4F7-FE4E-40BE-B9AC-D74F4881289E}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -432,7 +432,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Quarter"
-              DTS:DTSID="{885ED3FC-37D2-4AAD-80A8-17AC308F938E}"
+              DTS:DTSID="{8ECBC721-1DF8-4E16-938A-114353506067}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -441,7 +441,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Quarter_Name"
-              DTS:DTSID="{6E1A424C-F1DC-4D74-A022-15AA6B236392}"
+              DTS:DTSID="{5DC1F0C4-2E2B-4B32-8079-DD968397AA29}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -450,7 +450,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Month"
-              DTS:DTSID="{60279726-96A3-481B-832D-571708EA35BF}"
+              DTS:DTSID="{0E4AD819-8570-4C55-99D2-3204EAA7C137}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -459,7 +459,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Ten_Days_Of_Month_Name"
-              DTS:DTSID="{69A714E1-3164-4FFE-9EB6-2A354F9206DA}"
+              DTS:DTSID="{E00BF307-6261-4792-802F-C1AB23551D08}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -468,7 +468,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Year"
-              DTS:DTSID="{16403AE2-27E2-42A1-8A38-3CB978DA2FCD}"
+              DTS:DTSID="{4EE22E05-EA3D-4E23-BEBF-83CABAA9E442}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -477,7 +477,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Year_Name"
-              DTS:DTSID="{9CBC4DEA-2DCB-4B61-AC16-9AD6E43D0529}"
+              DTS:DTSID="{9CBB0FA0-B456-46FB-B64C-BB1A7413319F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -486,7 +486,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Half_Year"
-              DTS:DTSID="{EF3DAA8D-72D3-4AC4-B891-EAD40B0613CC}"
+              DTS:DTSID="{FCAFB51E-FFFC-4988-B005-7AB9401C90C5}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -495,7 +495,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Half_Year_Name"
-              DTS:DTSID="{78F46ED8-B05D-4F0D-8EC5-D17F1AC0F568}"
+              DTS:DTSID="{87474A12-531E-48B7-AF29-7E9B36B2FD5C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -504,7 +504,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Trimester"
-              DTS:DTSID="{C33FAE84-E4FC-4400-A4FD-3920F015C790}"
+              DTS:DTSID="{052B8D69-7D47-46EC-8125-A7F908624D3D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -513,7 +513,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Trimester_Name"
-              DTS:DTSID="{1A3EDE77-56D7-41A0-95B5-B568506C6A89}"
+              DTS:DTSID="{752CE395-DB64-466D-8F39-77BC60358F17}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -522,7 +522,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Quarter"
-              DTS:DTSID="{45880944-3BA8-44CC-917B-18321BA39F79}"
+              DTS:DTSID="{7CD4F02A-B695-4FE0-BB46-E8738CAB94AE}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -531,7 +531,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Month_Of_Quarter_Name"
-              DTS:DTSID="{729295F9-AA6B-401E-9D2B-1DA33ABFFFAF}"
+              DTS:DTSID="{7C850CE1-DDB8-427D-B09E-FFFF08EF5C96}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -540,7 +540,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Quarter_Of_Year"
-              DTS:DTSID="{93AB1C87-C7E0-439B-B118-7A308FF13D7E}"
+              DTS:DTSID="{48E71EC6-3536-44D4-A5D3-B1233A663AC1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -549,7 +549,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Quarter_Of_Year_Name"
-              DTS:DTSID="{0F8171A3-A33E-4F60-A5EE-34283231C623}"
+              DTS:DTSID="{65AEF0DF-67E3-4E0F-9E34-D9F77E07B2C6}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -558,7 +558,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Quarter_Of_Half_Year"
-              DTS:DTSID="{19187EB5-E36A-426C-B705-BE197714854C}"
+              DTS:DTSID="{274CB7C6-64CD-44B4-8E04-73568C799E33}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -567,7 +567,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Quarter_Of_Half_Year_Name"
-              DTS:DTSID="{A03C0F42-4C28-4A05-A4D2-7096E468C15D}"
+              DTS:DTSID="{CAC7CA4A-639F-448E-97FF-15B57B1C104B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -576,7 +576,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Trimester_Of_Year"
-              DTS:DTSID="{5000A1D1-08BD-440D-86DE-6F5EEC878802}"
+              DTS:DTSID="{093350CC-D90C-4490-9BEB-4E107CE891AA}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -585,7 +585,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Trimester_Of_Year_Name"
-              DTS:DTSID="{B2242687-8034-4E90-9306-605B4D4E9BDD}"
+              DTS:DTSID="{A80A6B76-8B5E-42BB-850D-279F8FC0875C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -594,7 +594,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Half_Year_Of_Year"
-              DTS:DTSID="{192CDA64-E79A-4C54-9194-8085534DDAEE}"
+              DTS:DTSID="{35395E01-7E16-4289-92A1-0904959219D5}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -603,7 +603,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="Half_Year_Of_Year_Name"
-              DTS:DTSID="{9FD70C1D-B5C4-40B8-8A20-3CCC8E80473B}"
+              DTS:DTSID="{E50F1727-11A6-4427-AF60-EB205E7B886C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -612,7 +612,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Year"
-              DTS:DTSID="{FC1B24F5-20FF-415A-80A1-D43AE99E371D}"
+              DTS:DTSID="{C2512A6E-9DF4-483A-9832-AE8604692649}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -621,7 +621,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Year_Name"
-              DTS:DTSID="{D2F13588-7B22-4E0D-8CED-C6911CCE7CE5}"
+              DTS:DTSID="{2B7B706B-AD96-497B-B962-D0178F5F3A03}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -630,7 +630,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Week"
-              DTS:DTSID="{00575A00-0440-4BD9-829C-D2A9C5B50884}"
+              DTS:DTSID="{2B5D9E88-FE3A-4C44-B7E0-0C45D6BCB46C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -639,7 +639,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Week_Name"
-              DTS:DTSID="{F00A720E-EDB6-49A5-959A-547943706282}"
+              DTS:DTSID="{3436B77F-686A-4AC8-B7A6-C2CBEB7D6906}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -648,7 +648,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Day"
-              DTS:DTSID="{D2E6D027-B8BE-4E9C-8CB1-14FEE15C2884}"
+              DTS:DTSID="{0D207A98-5410-4730-A3E2-4894F1155ED7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -657,7 +657,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Day_Name"
-              DTS:DTSID="{BDF2DA04-FDE2-4920-8F48-01AF0C965F47}"
+              DTS:DTSID="{F69F7282-273C-4C6D-9B47-59F6CB985D3A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -666,7 +666,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Day_Of_Year"
-              DTS:DTSID="{20C05670-CA25-419C-B9FB-83181C835FC1}"
+              DTS:DTSID="{A39A6A69-24A2-417A-BAD6-7349B5ADE351}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -675,7 +675,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Day_Of_Year_Name"
-              DTS:DTSID="{ACBB937B-5F8F-4479-850E-F911E56938FD}"
+              DTS:DTSID="{1272E025-BE7B-4EEC-928B-85AC42ED9A77}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -684,7 +684,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Day_Of_Week"
-              DTS:DTSID="{17888153-59D5-4C0F-92AD-E301FBFC7DF8}"
+              DTS:DTSID="{9B68C15D-99DC-4463-98B4-9A178F8D291D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -693,7 +693,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Day_Of_Week_Name"
-              DTS:DTSID="{C8652A90-2C1F-484F-B06D-5281EB639988}"
+              DTS:DTSID="{D2BAAC1C-98AF-44C6-8C45-1DA9A2FB0D35}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -702,7 +702,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Week_Of_Year"
-              DTS:DTSID="{D145652A-9619-40D3-A986-28C2DEE55340}"
+              DTS:DTSID="{8D2B4153-A0A9-43E2-9402-685B0086F9E7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -711,7 +711,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="ISO_8601_Week_Of_Year_Name"
-              DTS:DTSID="{6EEC747E-FDB4-4C45-A595-29A535DFB7A6}"
+              DTS:DTSID="{9396D984-351A-4D7D-BCF5-7450C70E206C}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -720,7 +720,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="date_key"
-              DTS:DTSID="{6FDA0A6A-3B9E-49D9-AF2E-35BDC89AB2F2}"
+              DTS:DTSID="{71F3D0F7-D0C4-44DD-965B-7807760C59E7}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -729,7 +729,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="full_date"
-              DTS:DTSID="{8E46A09B-3E0E-4146-A808-3227FF5A6A9E}"
+              DTS:DTSID="{D8A7D956-AD5D-42C5-BBC4-CA26EB80B5C1}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -738,7 +738,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="day"
-              DTS:DTSID="{33A838CA-2521-4A8D-B37C-49E45385F012}"
+              DTS:DTSID="{59E9FBF6-AC10-4E27-AC5C-298622BF9527}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -747,7 +747,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="week"
-              DTS:DTSID="{4B77A44D-B2DB-485F-B2CD-A56D858EC0C4}"
+              DTS:DTSID="{B5AAE430-ED8B-43E3-8A64-2B6832DDD11A}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -756,7 +756,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="month"
-              DTS:DTSID="{144231E0-48DF-4905-ACE4-E166CD84BF80}"
+              DTS:DTSID="{E3743ED6-9E75-40B4-B4C0-E804386607F8}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -765,7 +765,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="quarter"
-              DTS:DTSID="{D093431F-4942-493C-A209-ABFB56A6FB12}"
+              DTS:DTSID="{351A0769-2427-48E1-A6D1-C9E76D6D5DE4}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -774,7 +774,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="year_month"
-              DTS:DTSID="{F1B6EF1B-2BCB-44E7-8FE4-FCC595B79A40}"
+              DTS:DTSID="{74A79FB9-EF57-4043-A051-AA2A300F04AB}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -783,7 +783,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="year_quarter"
-              DTS:DTSID="{CDBA424A-0D39-4DED-8345-35E35776644C}"
+              DTS:DTSID="{B7B0391E-F6DC-4105-B3C2-576EE3F5443B}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -792,7 +792,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="year_week"
-              DTS:DTSID="{9FAE5DDC-81FA-4815-8348-39A278D6B702}"
+              DTS:DTSID="{53317CD8-7B2B-4B5E-86F4-C3266618F043}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -801,7 +801,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="month_name"
-              DTS:DTSID="{8E53DA06-0EF8-4176-BFC4-0BE17281ABBD}"
+              DTS:DTSID="{519C8D95-7BE5-4F02-834A-8D77A25AFDBD}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -810,7 +810,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="four_month_period"
-              DTS:DTSID="{6F95D07A-C766-4F63-9D43-946D5D792685}"
+              DTS:DTSID="{3DC27B1E-1427-4661-B061-52D8B63E527F}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -819,7 +819,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="semester"
-              DTS:DTSID="{8C6FA583-1DB6-4061-B916-C619A688D871}"
+              DTS:DTSID="{A62A04CA-0F7C-4D59-B586-AB079FE8BA7D}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -828,7 +828,7 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="year"
-              DTS:DTSID="{0D2FE576-CB84-4C33-8FB9-B09AB61F0374}"
+              DTS:DTSID="{50122B53-EDF2-46CE-B41F-9101ED9E8E04}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -837,7 +837,7 @@
               DTS:DataType="130"
               DTS:TextQualified="True"
               DTS:ObjectName="season"
-              DTS:DTSID="{50D4CCF4-C8F7-4A49-A72D-B03E85D34075}"
+              DTS:DTSID="{8C1B8554-4F48-40B9-9106-1B09E6B74A05}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
@@ -846,16 +846,57 @@
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="is_weekend"
-              DTS:DTSID="{ACA0B0E5-0F60-45D5-BB2C-5D029A6640B7}"
+              DTS:DTSID="{38BD3373-7BF4-44C3-8333-663A310462AC}"
               DTS:CreationName="" />
             <DTS:FlatFileColumn
               DTS:ColumnType="Delimited"
-              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:ColumnDelimiter="_x003B_"
               DTS:MaximumWidth="50"
               DTS:DataType="129"
               DTS:TextQualified="True"
               DTS:ObjectName="is_last_day_of_month"
-              DTS:DTSID="{87B9314E-9D91-4EE5-870E-99A7CD5A0BA4}"
+              DTS:DTSID="{16A91555-3397-47E4-A7A3-A774F26F5393}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="17"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day_of_week"
+              DTS:DTSID="{0A493B3F-B031-4CAE-B19E-F93E75057131}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="day_name"
+              DTS:DTSID="{A6E05AA9-DF23-403B-9713-F0A1CC3B9D07}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="iso_year"
+              DTS:DTSID="{654A6461-CF3C-47EF-B738-5AE5CBF2E608}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:DataType="11"
+              DTS:TextQualified="True"
+              DTS:ObjectName="is_holiday"
+              DTS:DTSID="{BB023F35-2012-4F67-838E-0D6954B14AEB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="11"
+              DTS:TextQualified="True"
+              DTS:ObjectName="is_business_day"
+              DTS:DTSID="{2E70ADBF-0914-4583-A7FE-9DB55EDDB790}"
               DTS:CreationName="" />
           </DTS:FlatFileColumns>
         </DTS:ConnectionManager>
@@ -1193,149 +1234,6 @@
                       lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[date_key]"
                       name="date_key"
                       truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[full_date]"
-                      dataType="dbDate"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[full_date]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[full_date]"
-                      name="full_date"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[day]"
-                      dataType="ui1"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[day]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[day]"
-                      name="day"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[week]"
-                      dataType="ui1"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[week]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[week]"
-                      name="week"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[month]"
-                      dataType="ui1"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[month]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[month]"
-                      name="month"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[quarter]"
-                      dataType="ui1"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[quarter]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[quarter]"
-                      name="quarter"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year_month]"
-                      codePage="1252"
-                      dataType="str"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[year_month]"
-                      length="7"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year_month]"
-                      name="year_month"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year_quarter]"
-                      codePage="1252"
-                      dataType="str"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[year_quarter]"
-                      length="7"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year_quarter]"
-                      name="year_quarter"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year_week]"
-                      codePage="1252"
-                      dataType="str"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[year_week]"
-                      length="8"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year_week]"
-                      name="year_week"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[month_name]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[month_name]"
-                      length="20"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[month_name]"
-                      name="month_name"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[four_month_period]"
-                      dataType="ui1"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[four_month_period]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[four_month_period]"
-                      name="four_month_period"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[semester]"
-                      dataType="ui1"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[semester]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[semester]"
-                      name="semester"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year]"
-                      dataType="i2"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[year]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[year]"
-                      name="year"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[season]"
-                      dataType="wstr"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[season]"
-                      length="15"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[season]"
-                      name="season"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[is_weekend]"
-                      dataType="bool"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[is_weekend]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[is_weekend]"
-                      name="is_weekend"
-                      truncationRowDisposition="FailComponent" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[is_last_day_of_month]"
-                      dataType="bool"
-                      errorOrTruncationOperation="Conversion"
-                      errorRowDisposition="FailComponent"
-                      externalMetadataColumnId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[is_last_day_of_month]"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].Columns[is_last_day_of_month]"
-                      name="is_last_day_of_month"
-                      truncationRowDisposition="FailComponent" />
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -1411,6 +1309,27 @@
                       refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[is_last_day_of_month]"
                       dataType="bool"
                       name="is_last_day_of_month" />
+                    <externalMetadataColumn
+                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[day_of_week]"
+                      dataType="ui1"
+                      name="day_of_week" />
+                    <externalMetadataColumn
+                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[day_name]"
+                      dataType="wstr"
+                      length="20"
+                      name="day_name" />
+                    <externalMetadataColumn
+                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[iso_year]"
+                      dataType="i2"
+                      name="iso_year" />
+                    <externalMetadataColumn
+                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[is_holiday]"
+                      dataType="bool"
+                      name="is_holiday" />
+                    <externalMetadataColumn
+                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Output].ExternalColumns[is_business_day]"
+                      dataType="bool"
+                      name="is_business_day" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -1418,94 +1337,6 @@
                   isErrorOut="true"
                   name="OLE DB Source Error Output">
                   <outputColumns>
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[date_key]"
-                      dataType="i4"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[date_key]"
-                      name="date_key" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[full_date]"
-                      dataType="dbDate"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[full_date]"
-                      name="full_date" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[day]"
-                      dataType="ui1"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[day]"
-                      name="day" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[week]"
-                      dataType="ui1"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[week]"
-                      name="week" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[month]"
-                      dataType="ui1"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[month]"
-                      name="month" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[quarter]"
-                      dataType="ui1"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[quarter]"
-                      name="quarter" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year_month]"
-                      codePage="1252"
-                      dataType="str"
-                      length="7"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year_month]"
-                      name="year_month" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year_quarter]"
-                      codePage="1252"
-                      dataType="str"
-                      length="7"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year_quarter]"
-                      name="year_quarter" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year_week]"
-                      codePage="1252"
-                      dataType="str"
-                      length="8"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year_week]"
-                      name="year_week" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[month_name]"
-                      dataType="wstr"
-                      length="20"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[month_name]"
-                      name="month_name" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[four_month_period]"
-                      dataType="ui1"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[four_month_period]"
-                      name="four_month_period" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[semester]"
-                      dataType="ui1"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[semester]"
-                      name="semester" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year]"
-                      dataType="i2"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[year]"
-                      name="year" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[season]"
-                      dataType="wstr"
-                      length="15"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[season]"
-                      name="season" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[is_weekend]"
-                      dataType="bool"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[is_weekend]"
-                      name="is_weekend" />
-                    <outputColumn
-                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[is_last_day_of_month]"
-                      dataType="bool"
-                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[is_last_day_of_month]"
-                      name="is_last_day_of_month" />
                     <outputColumn
                       refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
                       dataType="i4"
@@ -1518,6 +1349,11 @@
                       lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
+                    <outputColumn
+                      refId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[date_key]"
+                      dataType="i4"
+                      lineageId="Package\Is DimDate Empty?\DimDate.Outputs[OLE DB Source Error Output].Columns[date_key]"
+                      name="date_key" />
                   </outputColumns>
                   <externalMetadataColumns />
                 </output>
@@ -2273,6 +2109,107 @@
                           name="UseBinaryFormat">false</property>
                       </properties>
                     </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[day_of_week]"
+                      dataType="ui1"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[day_of_week]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[day_of_week]"
+                      name="day_of_week"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[day_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[day_name]"
+                      length="20"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[day_name]"
+                      name="day_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[iso_year]"
+                      dataType="i2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[iso_year]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[iso_year]"
+                      name="iso_year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[is_holiday]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[is_holiday]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[is_holiday]"
+                      name="is_holiday"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[is_business_day]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[is_business_day]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[is_business_day]"
+                      name="is_business_day"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
                   </outputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -2790,6 +2727,27 @@
                       dataType="str"
                       length="50"
                       name="is_last_day_of_month" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[day_of_week]"
+                      dataType="ui1"
+                      name="day_of_week" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[day_name]"
+                      dataType="wstr"
+                      length="20"
+                      name="day_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[iso_year]"
+                      dataType="i2"
+                      name="iso_year" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[is_holiday]"
+                      dataType="bool"
+                      name="is_holiday" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].ExternalColumns[is_business_day]"
+                      dataType="bool"
+                      name="is_business_day" />
                   </externalMetadataColumns>
                 </output>
                 <output
@@ -3019,6 +2977,37 @@
                       cachedName="is_last_day_of_month"
                       externalMetadataColumnId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[is_last_day_of_month]"
                       lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[is_last_day_of_month]" />
+                    <inputColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].Columns[day_of_week]"
+                      cachedDataType="ui1"
+                      cachedName="day_of_week"
+                      externalMetadataColumnId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[day_of_week]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[day_of_week]" />
+                    <inputColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].Columns[day_name]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="day_name"
+                      externalMetadataColumnId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[day_name]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[day_name]" />
+                    <inputColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].Columns[iso_year]"
+                      cachedDataType="i2"
+                      cachedName="iso_year"
+                      externalMetadataColumnId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[iso_year]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[iso_year]" />
+                    <inputColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].Columns[is_holiday]"
+                      cachedDataType="bool"
+                      cachedName="is_holiday"
+                      externalMetadataColumnId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[is_holiday]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[is_holiday]" />
+                    <inputColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].Columns[is_business_day]"
+                      cachedDataType="bool"
+                      cachedName="is_business_day"
+                      externalMetadataColumnId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[is_business_day]"
+                      lineageId="Package\Load DimDate\CSV DimDate.Outputs[Flat File Source Output].Columns[is_business_day]" />
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
@@ -3094,6 +3083,27 @@
                       refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[is_last_day_of_month]"
                       dataType="bool"
                       name="is_last_day_of_month" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[day_of_week]"
+                      dataType="ui1"
+                      name="day_of_week" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[day_name]"
+                      dataType="wstr"
+                      length="20"
+                      name="day_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[iso_year]"
+                      dataType="i2"
+                      name="iso_year" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[is_holiday]"
+                      dataType="bool"
+                      name="is_holiday" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimDate\DimDate.Inputs[OLE DB Destination Input].ExternalColumns[is_business_day]"
+                      dataType="bool"
+                      name="is_business_day" />
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -3239,7 +3249,7 @@
     design-time-name="Package\Is DimCurrency Empty?">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="139.2,41.6"
           Id="Package\Is DimCurrency Empty?\DimCurrency"
@@ -3267,7 +3277,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -3341,7 +3353,7 @@
     design-time-name="Package\Load DimCurrency">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="139.2,41.6"
           Id="Package\Load DimCurrency\DimCurrency"
@@ -3369,7 +3381,9 @@
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>

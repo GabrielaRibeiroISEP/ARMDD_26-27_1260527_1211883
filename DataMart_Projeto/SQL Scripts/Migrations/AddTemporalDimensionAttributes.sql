@@ -153,13 +153,13 @@ BEGIN TRY
 
             day_name =
                 CASE DATEPART(WEEKDAY, D.full_date)
-                    WHEN 1 THEN N''Segunda-feira''
-                    WHEN 2 THEN N''Terça-feira''
-                    WHEN 3 THEN N''Quarta-feira''
-                    WHEN 4 THEN N''Quinta-feira''
-                    WHEN 5 THEN N''Sexta-feira''
-                    WHEN 6 THEN N''Sábado''
-                    WHEN 7 THEN N''Domingo''
+                    WHEN 1 THEN N''Monday''
+                    WHEN 2 THEN N''Tuesday''
+                    WHEN 3 THEN N''Wednesday''
+                    WHEN 4 THEN N''Thursday''
+                    WHEN 5 THEN N''Friday''
+                    WHEN 6 THEN N''Saturday''
+                    WHEN 7 THEN N''Sunday''
                 END,
 
             iso_year =
