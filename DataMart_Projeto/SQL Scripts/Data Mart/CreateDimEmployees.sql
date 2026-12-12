@@ -6,6 +6,7 @@ BEGIN
         [employee_id] [numeric](6,0) NOT NULL,
         [name] [nvarchar](100) NOT NULL,
         [job_title] [nvarchar](100) NOT NULL,
+        [department] NVARCHAR(20) NOT NULL,
         [created_at] [datetime2](0) NOT NULL,
         [updated_at] [datetime2](0) NOT NULL,
         [valid_from] [datetime2](0) NOT NULL,
