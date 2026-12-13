@@ -11,8 +11,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Create SA Database and Tables"
   DTS:PackageType="5"
-  DTS:VersionBuild="14"
-  DTS:VersionGUID="{4D8E0299-5CAA-4A62-BBD6-5F5E9B92B165}">
+  DTS:VersionBuild="16"
+  DTS:VersionGUID="{F520FA8A-5220-4C0C-9C5F-CFEDD8829349}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -131,8 +131,8 @@
       <DTS:ForEachVariableMappings>
         <DTS:ForEachVariableMapping
           DTS:CreationName=""
-          DTS:DTSID="{033F447F-F33B-4940-A4E0-0FF4A713822A}"
-          DTS:ObjectName="{033F447F-F33B-4940-A4E0-0FF4A713822A}"
+          DTS:DTSID="{730AD438-D636-4938-929A-89A6F21C4888}"
+          DTS:ObjectName="{730AD438-D636-4938-929A-89A6F21C4888}"
           DTS:ValueIndex="0"
           DTS:VariableName="User::SAScriptFileName" />
       </DTS:ForEachVariableMappings>
