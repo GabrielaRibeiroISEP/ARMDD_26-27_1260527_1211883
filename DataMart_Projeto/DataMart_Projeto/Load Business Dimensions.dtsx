@@ -1,19 +1,2533 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/11/2026 1:02:20 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="MARIC1603"
   DTS:CreatorName="MARIC1603\maria"
+  DTS:DelayValidation="True"
   DTS:DTSID="{ACE52959-BF9D-4F97-A2AB-94B2C661F66E}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionGUID="{F6D8D7DA-2EB8-4147-9A90-8DE0FA5D1AFF}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{24BF0F0C-8D27-495A-9CBE-47858B926D76}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load DimCustomers"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2C53B920-C546-48B2-ABC6-EA7460266DFF}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimCustomers"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DimCustomers\Expire Historical Customer"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Expire Historical Customer"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCustomers] 
+SET [valid_to] = ?, [is_current] = 0
+WHERE [customer_id] = ? AND [valid_to] IS NULL AND [is_current] = 1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimCustomers\Expire Historical Customer.Connections[OleDbConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input].Columns[customer_id]"
+                      cachedDataType="numeric"
+                      cachedName="customer_id"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input].Columns[valid_to]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_to"
+                      externalMetadataColumnId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Output].Columns[valid_to]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="dbTimeStamp2"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">1073741889</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="numeric"
+                      name="Param_1"
+                      precision="10">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Expire Historical Customer.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\Expire Historical Customer.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Expire Historical Customer.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Expire Historical Customer.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Expire Historical Customer.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Expire Historical Customer.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Extract Customers and Zones"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Extract Customers and Zones"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    c.number AS customer_id,
+
+    CAST(
+        COALESCE(NULLIF(TRIM(c.name), ''),
+        N'Desconhecido')
+        AS NVARCHAR(100)
+    ) AS name,
+
+    CAST(
+        COALESCE(NULLIF(TRIM(c.type), ''),
+        N'Desconhecido')
+        AS NVARCHAR(50)
+    ) AS customer_type,
+
+    CAST(
+        COALESCE(NULLIF(TRIM(c.address), ''),
+        N'Desconhecido')
+        AS NVARCHAR(200)
+    ) AS address,
+
+    CAST(
+        COALESCE(NULLIF(TRIM(c.clity), ''),
+        N'Desconhecido')
+        AS NVARCHAR(100)
+    ) AS city,
+
+    CAST(
+        COALESCE(NULLIF(TRIM(z.zone), ''),
+        N'Desconhecido')
+        AS NVARCHAR(100)
+    ) AS zone,
+
+    CAST(
+        CASE
+            WHEN UPPER(TRIM(c.zip_code)) LIKE N'%ESPAÑA%'
+              OR UPPER(TRIM(c.zip_code)) LIKE N'%ESPANHA%'
+              OR UPPER(TRIM(c.zip_code)) LIKE N'%SPAIN%'
+                THEN N'Espanha'
+
+            WHEN UPPER(TRIM(c.zip_code)) LIKE N'%PORTUGAL%'
+              OR TRIM(c.zip_code) LIKE
+                 '[0-9][0-9][0-9][0-9]-[0-9][0-9][0-9]%'
+                THEN N'Portugal'
+
+            ELSE N'Desconhecido'
+        END
+        AS NVARCHAR(50)
+    ) AS country,
+
+    DATEADD(
+        SECOND,
+        DATEDIFF(
+            SECOND,
+            CAST('00:00:00' AS TIME),
+            c.create_time
+        ),
+        CAST(c.create_date AS DATETIME2(0))
+    ) AS created_at,
+
+    DATEADD(
+        SECOND,
+        DATEDIFF(
+            SECOND,
+            CAST('00:00:00' AS TIME),
+            c.last_update_time
+        ),
+        CAST(c.last_update_date AS DATETIME2(0))
+    ) AS updated_at,
+
+    CAST(
+        COALESCE(NULLIF(TRIM(c.segment), ''),
+        N'Desconhecido')
+        AS NVARCHAR(25)
+    ) AS segment,
+
+    CASE
+        WHEN fi.first_invoice_date &lt;= c.create_date
+        THEN CAST(fi.first_invoice_date AS DATETIME2(0))
+
+        ELSE DATEADD(
+            SECOND,
+            DATEDIFF(
+                SECOND,
+                CAST('00:00:00' AS TIME),
+                c.create_time
+            ),
+            CAST(c.create_date AS DATETIME2(0))
+        )
+    END AS initial_valid_from
+
+FROM dbo.Customers AS c
+
+LEFT JOIN dbo.Zones AS z
+    ON c.zone = z.code
+
+LEFT JOIN (
+    SELECT
+        customer,
+        MIN(invoice_date) AS first_invoice_date
+    FROM dbo.Invoices
+    GROUP BY customer
+) AS fi
+    ON c.number = fi.customer;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimCustomers\Extract Customers and Zones.Connections[OleDbConnection]"
+                  connectionManagerID="{F580CCB9-A307-4D48-B8FC-C23C457213A5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[customer_id]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]"
+                      name="customer_id"
+                      precision="10"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[customer_type]"
+                      length="50"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_type]"
+                      name="customer_type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[address]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      length="200"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[address]"
+                      name="address"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[city]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[city]"
+                      name="city"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[zone]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[zone]"
+                      name="zone"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[country]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[country]"
+                      length="50"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[country]"
+                      name="country"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[updated_at]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[updated_at]"
+                      name="updated_at"
+                      scale="7"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[segment]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[segment]"
+                      length="25"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[segment]"
+                      name="segment"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[initial_valid_from]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[initial_valid_from]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[initial_valid_from]"
+                      name="initial_valid_from"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[customer_id]"
+                      dataType="numeric"
+                      name="customer_id"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[customer_type]"
+                      dataType="wstr"
+                      length="50"
+                      name="customer_type" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[address]"
+                      dataType="wstr"
+                      length="200"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="100"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[zone]"
+                      dataType="wstr"
+                      length="100"
+                      name="zone" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="50"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp2"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      name="updated_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[segment]"
+                      dataType="wstr"
+                      length="25"
+                      name="segment" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].ExternalColumns[initial_valid_from]"
+                      dataType="dbTimeStamp2"
+                      name="initial_valid_from" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[customer_id]"
+                      dataType="numeric"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[customer_id]"
+                      name="customer_id"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[name]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[customer_type]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[customer_type]"
+                      name="customer_type" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[address]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[address]"
+                      name="address" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[city]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[city]"
+                      name="city" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[zone]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[zone]"
+                      name="zone" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[country]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[country]"
+                      name="country" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[updated_at]"
+                      name="updated_at" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[segment]"
+                      dataType="wstr"
+                      length="25"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[segment]"
+                      name="segment" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[initial_valid_from]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[initial_valid_from]"
+                      name="initial_valid_from" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Insert DimCustomers"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insert DimCustomers"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimCustomers]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimCustomers\Insert DimCustomers.Connections[OleDbConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[customer_id]"
+                      cachedDataType="numeric"
+                      cachedName="customer_id"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_id]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[customer_type]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_type"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[customer_type]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_type]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[address]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="address"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[address]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="city"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[city]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[zone]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="zone"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[zone]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="country"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[country]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[created_at]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[updated_at]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[updated_at]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[segment]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="segment"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[segment]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_from"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[valid_from]"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[valid_from]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[valid_to]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_to"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[valid_to]"
+                      lineageId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output].Columns[valid_to]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].Columns[is_current]"
+                      cachedDataType="bool"
+                      cachedName="is_current"
+                      externalMetadataColumnId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[is_current]"
+                      lineageId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output].Columns[is_current]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[customer_key]"
+                      dataType="i4"
+                      name="customer_key" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[customer_id]"
+                      dataType="numeric"
+                      name="customer_id"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[customer_type]"
+                      dataType="wstr"
+                      length="50"
+                      name="customer_type" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[address]"
+                      dataType="wstr"
+                      length="200"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="100"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      dataType="wstr"
+                      length="100"
+                      name="zone" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="50"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp2"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      name="updated_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      name="valid_from" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[valid_to]"
+                      dataType="dbTimeStamp2"
+                      name="valid_to" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[is_current]"
+                      dataType="bool"
+                      name="is_current" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input].ExternalColumns[segment]"
+                      dataType="wstr"
+                      length="25"
+                      name="segment" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Insert DimCustomers.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Insert DimCustomers.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Insert DimCustomers.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Insert DimCustomers.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Merge New and Historical Customers"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Merge New and Historical Customers"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3]"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[customer_id]"
+                      cachedDataType="numeric"
+                      cachedName="customer_id"
+                      cachedPrecision="10"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[customer_type]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_type"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_type]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_type]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[address]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="address"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[address]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[address]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="city"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[city]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[city]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[zone]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="zone"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[zone]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[zone]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="country"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[country]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[country]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      cachedScale="7"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      cachedScale="7"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[updated_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[updated_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[segment]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="segment"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[segment]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[segment]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3].Columns[valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_from"
+                      lineageId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Output].Columns[valid_from]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[valid_from]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1]"
+                  hasSideEffects="true"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[customer_id]"
+                      cachedDataType="numeric"
+                      cachedName="customer_id"
+                      cachedPrecision="10"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[customer_type]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_type"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_type]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_type]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[address]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="address"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[address]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[address]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="city"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[city]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[city]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[zone]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="zone"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[zone]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[zone]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="country"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[country]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[country]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      cachedScale="7"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      cachedScale="7"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[updated_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[updated_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[segment]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="segment"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[segment]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[segment]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1].Columns[valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_from"
+                      lineageId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Output].Columns[valid_from]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[valid_from]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 2]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_id]"
+                      dataType="numeric"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_id]"
+                      name="customer_id"
+                      precision="10" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[name]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_type]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[customer_type]"
+                      name="customer_type" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[address]"
+                      dataType="wstr"
+                      length="200"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[address]"
+                      name="address" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[city]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[city]"
+                      name="city" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[zone]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[zone]"
+                      name="zone" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[country]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[country]"
+                      name="country" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[created_at]"
+                      name="created_at"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[updated_at]"
+                      name="updated_at"
+                      scale="7" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[segment]"
+                      dataType="wstr"
+                      length="25"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[segment]"
+                      name="segment" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1].Columns[valid_from]"
+                      name="valid_from" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\SCD DimCustomers"
+              componentClassID="Microsoft.SCD"
+              contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+              name="SCD DimCustomers"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SELECT statement used to create a schema rowset."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [address], [city], [country], [created_at], [customer_id], [customer_type], [name], [segment], [updated_at], [zone],[valid_from],[valid_to] FROM [dbo].[DimCustomers]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                  name="CurrentRowWhere">[valid_from] IS NOT NULL AND [valid_to] IS NULL</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                  name="UpdateChangingAttributeHistory">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                  name="FailOnFixedAttributeChange">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the column name for the inferred member."
+                  name="InferredMemberIndicator"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether inferred member updates are detected."
+                  name="EnableInferredMember">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                  name="FailOnLookupFailure">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies that all rows in the input are new or the transformation detects the change type."
+                  name="IncomingRowChangeType"
+                  typeConverter="IncomingRowChangeType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Connections[LookupConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="Defines the connection to use for lookups in the dimension table"
+                  name="LookupConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]"
+                  name="Slowly Changing Dimension Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[address]"
+                      cachedDataType="wstr"
+                      cachedLength="200"
+                      cachedName="address"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[address]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[address]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[city]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="city"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[city]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[city]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[country]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="country"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[country]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[country]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">4</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[customer_id]"
+                      cachedDataType="numeric"
+                      cachedName="customer_id"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[customer_id]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[customer_type]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_type"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[customer_type]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_type]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[name]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[name]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[segment]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="segment"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[segment]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[segment]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[updated_at]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[updated_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].Columns[zone]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="zone"
+                      externalMetadataColumnId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[zone]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[zone]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[address]"
+                      dataType="wstr"
+                      length="200"
+                      name="address" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[city]"
+                      dataType="wstr"
+                      length="100"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[country]"
+                      dataType="wstr"
+                      length="50"
+                      name="country" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp2"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[customer_id]"
+                      dataType="numeric"
+                      name="customer_id"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[customer_type]"
+                      dataType="wstr"
+                      length="50"
+                      name="customer_type" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[segment]"
+                      dataType="wstr"
+                      length="25"
+                      name="segment" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      name="updated_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[zone]"
+                      dataType="wstr"
+                      length="100"
+                      name="zone" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      name="valid_from" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input].ExternalColumns[valid_to]"
+                      dataType="dbTimeStamp2"
+                      name="valid_to" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Outputs[Unchanged Output]"
+                  description="Unchanged rows"
+                  exclusionGroup="1"
+                  name="Unchanged Output"
+                  synchronousInputId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Outputs[New Output]"
+                  description="New rows"
+                  exclusionGroup="1"
+                  name="New Output"
+                  synchronousInputId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Outputs[Fixed Attribute Output]"
+                  description="Rows with changes in columns tagged FixedAttribute"
+                  exclusionGroup="1"
+                  name="Fixed Attribute Output"
+                  synchronousInputId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Outputs[Changing Attribute Updates Output]"
+                  description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                  exclusionGroup="1"
+                  name="Changing Attribute Updates Output"
+                  synchronousInputId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Outputs[Historical Attribute Inserts Output]"
+                  description="HistoricalAttribute (Type 2) changes result in these new rows"
+                  exclusionGroup="2"
+                  name="Historical Attribute Inserts Output"
+                  synchronousInputId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\SCD DimCustomers.Outputs[Inferred Member Updates Output]"
+                  description="Information to update unpopulated initial dimension row"
+                  exclusionGroup="1"
+                  name="Inferred Member Updates Output"
+                  synchronousInputId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Set Customer Validity"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Customer Validity"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Set Customer Validity.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Customer Validity.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output].Columns[valid_to]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output].Columns[valid_to]"
+                      name="valid_to"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">NULL(DT_DBTIMESTAMP2,0)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">NULL(DT_DBTIMESTAMP2,0)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output].Columns[is_current]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output].Columns[is_current]"
+                      name="is_current"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_BOOL)1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL)1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Customer Validity.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Set Expiration Date"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Expiration Date"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Set Expiration Date.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Expiration Date.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Output].Columns[valid_to]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Output].Columns[valid_to]"
+                      name="valid_to"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP2,0)(@[System::StartTime])</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,0)(@[System::StartTime])</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Expiration Date.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Set Historical Valid From"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Historical Valid From"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Set Historical Valid From.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Historical Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      name="valid_from"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP2,0)(@[System::StartTime])</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,0)(@[System::StartTime])</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Historical Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Set Initial Valid From"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Initial Valid From"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Set Initial Valid From.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Set Initial Valid From.Inputs[Derived Column Input].Columns[initial_valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="initial_valid_from"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[initial_valid_from]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Initial Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      name="valid_from"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP2,0)#{Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[initial_valid_from]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,0)initial_valid_from</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimCustomers\Set Initial Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimCustomers\Update Customer Type 1"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update Customer Type 1"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCustomers] 
+SET [name] = ?,[updated_at] = ? 
+WHERE [customer_id] = ? AND [valid_to] IS NULL AND [is_current] = 1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimCustomers\Update Customer Type 1.Connections[OleDbConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].Columns[customer_id]"
+                      cachedDataType="numeric"
+                      cachedName="customer_id"
+                      cachedPrecision="10"
+                      externalMetadataColumnId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      cachedScale="7"
+                      externalMetadataColumnId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[updated_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="wstr"
+                      length="100"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="dbTimeStamp2"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">1073741889</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="numeric"
+                      name="Param_2"
+                      precision="10">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimCustomers\Update Customer Type 1.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimCustomers\Update Customer Type 1.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Update Customer Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimCustomers\Update Customer Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimCustomers\Update Customer Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DimCustomers.Paths[Changing Attribute Updates Output]"
+              endId="Package\Load DimCustomers\Update Customer Type 1.Inputs[OLE DB Command Input]"
+              name="Changing Attribute Updates Output"
+              startId="Package\Load DimCustomers\SCD DimCustomers.Outputs[Changing Attribute Updates Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[Derived Column Output]"
+              endId="Package\Load DimCustomers\Expire Historical Customer.Inputs[OLE DB Command Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimCustomers\Set Expiration Date.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[Derived Column Output1]"
+              endId="Package\Load DimCustomers\Insert DimCustomers.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimCustomers\Set Customer Validity.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[Derived Column Output2]"
+              endId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 3]"
+              name="Derived Column Output"
+              startId="Package\Load DimCustomers\Set Initial Valid From.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[Derived Column Output3]"
+              endId="Package\Load DimCustomers\Merge New and Historical Customers.Inputs[Union All Input 1]"
+              name="Derived Column Output"
+              startId="Package\Load DimCustomers\Set Historical Valid From.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[Historical Attribute Inserts Output]"
+              endId="Package\Load DimCustomers\Set Expiration Date.Inputs[Derived Column Input]"
+              name="Historical Attribute Inserts Output"
+              startId="Package\Load DimCustomers\SCD DimCustomers.Outputs[Historical Attribute Inserts Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[New Output]"
+              endId="Package\Load DimCustomers\Set Initial Valid From.Inputs[Derived Column Input]"
+              name="New Output"
+              startId="Package\Load DimCustomers\SCD DimCustomers.Outputs[New Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[OLE DB Command Output]"
+              endId="Package\Load DimCustomers\Set Historical Valid From.Inputs[Derived Column Input]"
+              name="OLE DB Command Output"
+              startId="Package\Load DimCustomers\Expire Historical Customer.Outputs[OLE DB Command Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[OLE DB Source Output]"
+              endId="Package\Load DimCustomers\SCD DimCustomers.Inputs[Slowly Changing Dimension Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load DimCustomers\Extract Customers and Zones.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load DimCustomers.Paths[Union All Output 1]"
+              endId="Package\Load DimCustomers\Set Customer Validity.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\Load DimCustomers\Merge New and Historical Customers.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="172.8,41.6"
+          Id="Package\Load DimCustomers"
+          TopLeft="80.000000170299,60.4117646529291" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load DimCustomers">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="216,41.6"
+          Id="Package\Load DimCustomers\Extract Customers and Zones"
+          TopLeft="122.9,5.49999999999995" />
+        <NodeLayout
+          Size="169.6,41.6"
+          Id="Package\Load DimCustomers\SCD DimCustomers"
+          TopLeft="146.1,107.1" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[OLE DB Source Output]"
+          TopLeft="230.9,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Load DimCustomers\Set Expiration Date"
+          TopLeft="17.5,208.7" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[Historical Attribute Inserts Output]"
+          TopLeft="190.5,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-88.6,59.9999999999999"
+              Start="0,0"
+              End="-88.6,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.6191950464396" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.6191950464396"
+                    Point2="0,20.6191950464396"
+                    Point3="-4,20.6191950464396" />
+                  <mssgle:LineSegment
+                    End="-84.6,20.6191950464396" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-84.6,20.6191950464396"
+                    Point2="-88.6,20.6191950464396"
+                    Point3="-88.6,24.6191950464396" />
+                  <mssgle:LineSegment
+                    End="-88.6,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-119.35638671875,25.6191950464396,150.1127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\Load DimCustomers\Expire Historical Customer"
+          TopLeft="5.50000000000003,310.3" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[Derived Column Output]"
+          TopLeft="104.3,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="252,41.6"
+          Id="Package\Load DimCustomers\Merge New and Historical Customers"
+          TopLeft="170.185714284194,472.311764698509" />
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Load DimCustomers\Set Customer Validity"
+          TopLeft="200.414285822243,574.676470580191" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[Union All Output 1]"
+          TopLeft="293.100000053219,513.911764698509">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.7647058816826"
+              Start="0,0"
+              End="0,53.2647058816826">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.2647058816826" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\Load DimCustomers\Insert DimCustomers"
+          TopLeft="208.985714411918,677.041176461874" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[Derived Column Output1]"
+          TopLeft="293.900000117081,616.276470580191">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.7647058816825"
+              Start="0,0"
+              End="0,53.2647058816825">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,53.2647058816825" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196,41.6"
+          Id="Package\Load DimCustomers\Update Customer Type 1"
+          TopLeft="291.7,208.7" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[Changing Attribute Updates Output]"
+          TopLeft="271.3,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="118.4,59.9999999999999"
+              Start="0,0"
+              End="118.4,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.6191950464396" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.6191950464396"
+                    Point2="0,20.6191950464396"
+                    Point3="4,20.6191950464396" />
+                  <mssgle:LineSegment
+                    End="114.4,20.6191950464396" />
+                  <mssgle:CubicBezierSegment
+                    Point1="114.4,20.6191950464396"
+                    Point2="118.4,20.6191950464396"
+                    Point3="118.4,24.6191950464396" />
+                  <mssgle:LineSegment
+                    End="118.4,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-19.33390625,25.6191950464396,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Load DimCustomers\Set Initial Valid From"
+          TopLeft="277.857143448628,303.411764527584" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[New Output]"
+          TopLeft="230.9,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="135.357143448628,154.711764527584"
+              Start="0,0"
+              End="135.357143448628,147.211764527584">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,118.473529283068" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,118.473529283068"
+                    Point2="0,122.473529283068"
+                    Point3="4,122.473529283068" />
+                  <mssgle:LineSegment
+                    End="131.357143448628,122.473529283068" />
+                  <mssgle:CubicBezierSegment
+                    Point1="131.357143448628,122.473529283068"
+                    Point2="135.357143448628,122.473529283068"
+                    Point3="135.357143448628,126.473529283068" />
+                  <mssgle:LineSegment
+                    End="135.357143448628,147.211764527584" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="40.587185005564,127.473529283068,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\Load DimCustomers\Set Historical Valid From"
+          TopLeft="8.57142858967482,398.729411603835" />
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[OLE DB Command Output]"
+          TopLeft="106.035714294837,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.8294116038356"
+              Start="0,0"
+              End="0,39.3294116038356">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.3294116038356" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[Derived Column Output2]"
+          TopLeft="366.257143448628,345.011764527584">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-70.0714291644341,127.300000170925"
+              Start="0,0"
+              End="-70.0714291644341,119.800000170925">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,59.6500000854623" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,59.6500000854623"
+                    Point2="0,63.6500000854623"
+                    Point3="-4,63.6500000854623" />
+                  <mssgle:LineSegment
+                    End="-66.0714291644341,63.6500000854623" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-66.0714291644341,63.6500000854623"
+                    Point2="-70.0714291644341,63.6500000854623"
+                    Point3="-70.0714291644341,67.6500000854623" />
+                  <mssgle:LineSegment
+                    End="-70.0714291644341,119.800000170925" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimCustomers.Paths[Derived Column Output3]"
+          TopLeft="105.371428589675,440.329411603835">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="150.147619027852,31.9823530946734"
+              Start="0,0"
+              End="150.147619027852,24.4823530946734">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.0683430122816" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.0683430122816"
+                    Point2="0,19.0683430122816"
+                    Point3="4,19.0683430122816" />
+                  <mssgle:LineSegment
+                    End="146.147619027852,19.0683430122816" />
+                  <mssgle:CubicBezierSegment
+                    Point1="146.147619027852,19.0683430122816"
+                    Point2="150.147619027852,19.0683430122816"
+                    Point3="150.147619027852,23.0683430122816" />
+                  <mssgle:LineSegment
+                    End="150.147619027852,24.4823530946734" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimCustomers\Extract Customers and Zones">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimCustomers\SCD DimCustomers">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{9BBCA93D-E93E-4352-9193-DF13654EB30B}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimCustomers]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[address]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;address&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[city]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;city&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[country]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;country&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[created_at]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;created_at&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;FixedAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_id]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;customer_id&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[customer_type]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;customer_type&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[name]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;name&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[segment]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;segment&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[updated_at]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;updated_at&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Customers and Zones.Outputs[OLE DB Source Output].Columns[zone]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;zone&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Union All&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column 1&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;true&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;true&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn&gt;valid_from&lt;/StartDateColumn&gt;
+  &lt;EndDateColumn&gt;valid_to&lt;/EndDateColumn&gt;
+  &lt;DateVariable&gt;System::StartTime&lt;/DateVariable&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimCustomers\Insert DimCustomers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
