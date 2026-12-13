@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0"?>
 <DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:DelayValidation="True"
   DTS:ObjectName="MoreRhythm"
   DTS:DTSID="{8652D5B3-5395-4A2A-8B0F-3973412832E5}"
   DTS:CreationName="OLEDB">

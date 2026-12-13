@@ -12,8 +12,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="main"
   DTS:PackageType="5"
-  DTS:VersionBuild="6"
-  DTS:VersionGUID="{FE7E1E1A-76B8-4F5D-8E77-9A2C08B3E686}">
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{7D6FFB00-020C-4605-AD8E-8ABE2655E964}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -21,6 +21,7 @@
     <DTS:Executable
       DTS:refId="Package\Create DM Database and Tables"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{8F3D39B2-1984-4D7F-9E16-995DC675C205}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -38,6 +39,7 @@
     <DTS:Executable
       DTS:refId="Package\Create SA Database and Tables"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{A979AFD7-1966-4AAA-838B-84A1E397ED50}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -55,6 +57,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Business Dimensions"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{C0ECDD8D-EEE2-4BAC-85E1-008BE82E4813}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -72,6 +75,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Fact Dimensions"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{763D3626-4C1B-46C5-B882-97558A6598D4}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -89,6 +93,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Staging Area"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{1E7934E4-5160-45A6-8D86-709B7C307F0D}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -106,6 +111,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Temporal Dimensions"
       DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute Package Task"
       DTS:DTSID="{5AE95DF4-48B0-4BE7-A320-340E02B22879}"
       DTS:ExecutableType="Microsoft.ExecutePackageTask"
@@ -176,21 +182,13 @@
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="226.4,41.6"
-          Id="Package\Create SA Database and Tables"
-          TopLeft="72.8571430122366,48.9411764276894" />
-        <NodeLayout
-          Size="164.8,41.6"
-          Id="Package\Load Staging Area"
-          TopLeft="96.4285716338425,165.176470443452" />
-        <NodeLayout
           Size="229.6,41.6"
           Id="Package\Create DM Database and Tables"
           TopLeft="402.142857998914,51.99999995442" />
         <NodeLayout
-          Size="205.6,41.6"
-          Id="Package\Load Temporal Dimensions"
-          TopLeft="412.857143736007,161.352941035038" />
+          Size="226.4,41.6"
+          Id="Package\Create SA Database and Tables"
+          TopLeft="72.8571430122366,48.9411764276894" />
         <NodeLayout
           Size="202.4,41.6"
           Id="Package\Load Business Dimensions"
@@ -199,6 +197,14 @@
           Size="181.6,41.6"
           Id="Package\Load Fact Dimensions"
           TopLeft="257.857143406053,402.235293765072" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Load Staging Area"
+          TopLeft="96.4285716338425,165.176470443452" />
+        <NodeLayout
+          Size="205.6,41.6"
+          Id="Package\Load Temporal Dimensions"
+          TopLeft="412.857143736007,161.352941035038" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="182.44285732304,90.5411764276894">

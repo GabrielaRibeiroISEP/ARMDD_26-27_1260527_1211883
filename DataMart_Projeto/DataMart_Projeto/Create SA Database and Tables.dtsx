@@ -5,14 +5,15 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="MARIC1603"
   DTS:CreatorName="MARIC1603\maria"
+  DTS:DelayValidation="True"
   DTS:DTSID="{FC721E36-4E9A-49F2-B1D2-F58759F47EFF}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Create SA Database and Tables"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{F520FA8A-5220-4C0C-9C5F-CFEDD8829349}">
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{E05E5DE2-4336-44C4-9F73-0D06E1F5DE9D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>

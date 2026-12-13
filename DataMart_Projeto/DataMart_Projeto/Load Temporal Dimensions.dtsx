@@ -5,14 +5,15 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="MARIC1603"
   DTS:CreatorName="MARIC1603\maria"
+  DTS:DelayValidation="True"
   DTS:DTSID="{F2AD7BB5-3965-4287-86CA-875A02F98F0B}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Temporal Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="21"
-  DTS:VersionGUID="{6E6E00C5-4CEC-46CB-8F6E-6D202C7FE825}">
+  DTS:VersionBuild="24"
+  DTS:VersionGUID="{155BAE92-E3EA-4726-B3B2-10BD39C5E85D}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -927,6 +928,7 @@
     <DTS:Executable
       DTS:refId="Package\Is DimCurrency Empty?"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{2EB39CA6-1CBB-41AE-AFB4-D1E431AB0374}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -1153,6 +1155,7 @@
     <DTS:Executable
       DTS:refId="Package\Is DimDate Empty?"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{73FAF744-6245-4473-8B52-59E0A7971CF7}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -1402,6 +1405,7 @@
     <DTS:Executable
       DTS:refId="Package\Load DimCurrency"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{C967D334-D11C-4B60-AABA-EDB012DF2113}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -1717,6 +1721,7 @@
     <DTS:Executable
       DTS:refId="Package\Load DimDate"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{3FDC53FA-0150-4DE4-937D-12813AC4F85C}"
       DTS:ExecutableType="Microsoft.Pipeline"
