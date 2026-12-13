@@ -12,8 +12,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="25"
-  DTS:VersionGUID="{9C7E51E9-B608-42E5-8B62-B0C580CB6DA3}">
+  DTS:VersionBuild="26"
+  DTS:VersionGUID="{C7F1B9A2-9427-4722-ACE4-5ADBE9C0E52C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -6978,29 +6978,33 @@ WHERE [product_id] = ? AND [valid_to] IS NULL AND [is_current] = 1;</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="242.4,41.6"
-          Id="Package\Load DimProducts\Merge New and Historical Products"
-          TopLeft="171.614285715806,491.217647030671" />
-        <NodeLayout
-          Size="168.8,41.6"
-          Id="Package\Load DimProducts\Set Expiration Date"
-          TopLeft="17.5,208.7" />
-        <NodeLayout
           Size="160.8,41.6"
           Id="Package\Load DimProducts\SCD DimProducts"
           TopLeft="150.5,107.1" />
         <NodeLayout
-          Size="186.4,41.6"
-          Id="Package\Load DimProducts\Update Product Type 1"
-          TopLeft="291.7,208.7" />
+          Size="242.4,41.6"
+          Id="Package\Load DimProducts\Merge New and Historical Products"
+          TopLeft="171.614285715806,491.217647030671" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load DimProducts\Set Product Validity"
+          TopLeft="207.557142980305,596.641176439084" />
         <NodeLayout
           Size="168.8,41.6"
           Id="Package\Load DimProducts\Insert DimProducts"
           TopLeft="206.842857264499,695.182352912353" />
         <NodeLayout
-          Size="170.4,41.6"
-          Id="Package\Load DimProducts\Set Product Validity"
-          TopLeft="207.557142980305,596.641176439084" />
+          Size="193.6,41.6"
+          Id="Package\Load DimProducts\Set Historical Valid From"
+          TopLeft="10.0000000212874,393.647058566136" />
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Load DimProducts\Set Initial Valid From"
+          TopLeft="249.285714816378,307.094117508308" />
+        <NodeLayout
+          Size="186.4,41.6"
+          Id="Package\Load DimProducts\Update Product Type 1"
+          TopLeft="291.7,208.7" />
         <NodeLayout
           Size="192.8,41.6"
           Id="Package\Load DimProducts\Expire Historical Product"
@@ -7009,6 +7013,110 @@ WHERE [product_id] = ? AND [valid_to] IS NULL AND [is_current] = 1;</property>
           Size="155.2,41.6"
           Id="Package\Load DimProducts\Extract Products"
           TopLeft="153.3,5.49999999999995" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Load DimProducts\Set Expiration Date"
+          TopLeft="17.5,208.7" />
+        <EdgeLayout
+          Id="Package\Load DimProducts.Paths[Derived Column Output3]"
+          TopLeft="334.783333599426,348.694117508308">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,142.523529522363"
+              Start="0,0"
+              End="0,135.023529522363">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,135.023529522363" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimProducts.Paths[Derived Column Output2]"
+          TopLeft="106.800000021287,435.247058566136">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="186.014285694519,55.9705884645347"
+              Start="0,0"
+              End="186.014285694519,48.4705884645347">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.9852942322674" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.9852942322674"
+                    Point2="0,27.9852942322674"
+                    Point3="4,27.9852942322674" />
+                  <mssgle:LineSegment
+                    End="182.014285694519,27.9852942322674" />
+                  <mssgle:CubicBezierSegment
+                    Point1="182.014285694519,27.9852942322674"
+                    Point2="186.014285694519,27.9852942322674"
+                    Point3="186.014285694519,31.9852942322674" />
+                  <mssgle:LineSegment
+                    End="186.014285694519,48.4705884645347" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimProducts.Paths[Derived Column Output1]"
+          TopLeft="292.000000122402,638.241176439084">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.9411764732694"
+              Start="0,0"
+              End="0,49.4411764732694">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.4411764732694" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimProducts.Paths[Derived Column Output]"
+          TopLeft="101.9,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
         <EdgeLayout
           Id="Package\Load DimProducts.Paths[Changing Attribute Updates Output]"
           TopLeft="269.1,148.7">
@@ -7090,90 +7198,6 @@ WHERE [product_id] = ? AND [valid_to] IS NULL AND [is_current] = 1;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimProducts.Paths[Historical Attribute Inserts Output]"
-          TopLeft="192.7,148.7">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-90.8,59.9999999999999"
-              Start="0,0"
-              End="-90.8,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.6525285481239" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.6525285481239"
-                    Point2="0,20.6525285481239"
-                    Point3="-4,20.6525285481239" />
-                  <mssgle:LineSegment
-                    End="-86.8,20.6525285481239" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-86.8,20.6525285481239"
-                    Point2="-90.8,20.6525285481239"
-                    Point3="-90.8,24.6525285481239" />
-                  <mssgle:LineSegment
-                    End="-90.8,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-120.45638671875,25.6525285481239,150.1127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimProducts.Paths[Derived Column Output1]"
-          TopLeft="292.000000122402,638.241176439084">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,56.9411764732694"
-              Start="0,0"
-              End="0,49.4411764732694">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,49.4411764732694" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimProducts.Paths[Derived Column Output]"
-          TopLeft="101.9,250.3">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,59.9999999999999"
-              Start="0,0"
-              End="0,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="193.6,41.6"
-          Id="Package\Load DimProducts\Set Historical Valid From"
-          TopLeft="10.0000000212874,393.647058566136" />
-        <EdgeLayout
           Id="Package\Load DimProducts.Paths[OLE DB Command Output]"
           TopLeft="104.350000010644,351.9">
           <EdgeLayout.Curve>
@@ -7195,10 +7219,6 @@ WHERE [product_id] = ? AND [valid_to] IS NULL AND [is_current] = 1;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="176.8,41.6"
-          Id="Package\Load DimProducts\Set Initial Valid From"
-          TopLeft="249.285714816378,307.094117508308" />
         <EdgeLayout
           Id="Package\Load DimProducts.Paths[New Output]"
           TopLeft="230.9,148.7">
@@ -7236,59 +7256,39 @@ WHERE [product_id] = ? AND [valid_to] IS NULL AND [is_current] = 1;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load DimProducts.Paths[Derived Column Output2]"
-          TopLeft="106.800000021287,435.247058566136">
+          Id="Package\Load DimProducts.Paths[Historical Attribute Inserts Output]"
+          TopLeft="192.7,148.7">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="186.014285694519,55.9705884645347"
+              EndConnector="-90.8,59.9999999999999"
               Start="0,0"
-              End="186.014285694519,48.4705884645347">
+              End="-90.8,52.4999999999999">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,23.9852942322674" />
+                    End="0,16.6525285481239" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,23.9852942322674"
-                    Point2="0,27.9852942322674"
-                    Point3="4,27.9852942322674" />
+                    Point1="0,16.6525285481239"
+                    Point2="0,20.6525285481239"
+                    Point3="-4,20.6525285481239" />
                   <mssgle:LineSegment
-                    End="182.014285694519,27.9852942322674" />
+                    End="-86.8,20.6525285481239" />
                   <mssgle:CubicBezierSegment
-                    Point1="182.014285694519,27.9852942322674"
-                    Point2="186.014285694519,27.9852942322674"
-                    Point3="186.014285694519,31.9852942322674" />
+                    Point1="-86.8,20.6525285481239"
+                    Point2="-90.8,20.6525285481239"
+                    Point3="-90.8,24.6525285481239" />
                   <mssgle:LineSegment
-                    End="186.014285694519,48.4705884645347" />
+                    End="-90.8,52.4999999999999" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load DimProducts.Paths[Derived Column Output3]"
-          TopLeft="334.783333599426,348.694117508308">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,142.523529522363"
-              Start="0,0"
-              End="0,135.023529522363">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,135.023529522363" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="-120.45638671875,25.6525285481239,150.1127734375,11.609375"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
