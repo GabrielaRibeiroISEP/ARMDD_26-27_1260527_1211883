@@ -12,8 +12,8 @@
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Business Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="12"
-  DTS:VersionGUID="{24BF0F0C-8D27-495A-9CBE-47858B926D76}">
+  DTS:VersionBuild="18"
+  DTS:VersionGUID="{D44D0586-9575-4796-854D-DD4547F7C91A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -2059,7 +2059,1715 @@ WHERE [customer_id] = ? AND [valid_to] IS NULL AND [is_current] = 1</property>
         </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load DimEmployees"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{AEA4823E-7B03-45A8-85C4-FB97E7D8E246}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load DimEmployees"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load DimEmployees\Expire Historical Employee"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Expire Historical Employee"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimEmployees] 
+SET [is_current] = ?, [valid_to] = ? 
+WHERE [employee_id] = ? AND [is_current] = '1'</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimEmployees\Expire Historical Employee.Connections[OleDbConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].Columns[is_current]"
+                      cachedDataType="bool"
+                      cachedName="is_current"
+                      externalMetadataColumnId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[is_current]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].Columns[expiration_date]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="expiration_date"
+                      externalMetadataColumnId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[expiration_date]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].Columns[employee_id]"
+                      cachedDataType="numeric"
+                      cachedName="employee_id"
+                      cachedPrecision="6"
+                      externalMetadataColumnId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="bool"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="dbTimeStamp2"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="numeric"
+                      name="Param_2"
+                      precision="6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Expire Historical Employee.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\Expire Historical Employee.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Expire Historical Employee.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Expire Historical Employee.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Expire Historical Employee.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Extract Employees"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Extract Employees"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH FirstEmployeeInvoice AS (
+    SELECT
+        employee,
+        MIN(invoice_date) AS first_invoice_date
+    FROM dbo.Invoices
+    GROUP BY employee
+),
+EmployeeSource AS (
+    SELECT
+        e.number AS employee_id,
+
+        CAST(
+            COALESCE(
+                NULLIF(LTRIM(RTRIM(e.name)), ''),
+                'Desconhecido'
+            ) AS NVARCHAR(100)
+        ) AS name,
+
+        CAST(
+            COALESCE(
+                NULLIF(LTRIM(RTRIM(e.[group])), ''),
+                'Desconhecido'
+            ) AS NVARCHAR(100)
+        ) AS job_title,
+
+        CAST(
+            COALESCE(
+                NULLIF(LTRIM(RTRIM(e.departament)), ''),
+                'Desconhecido'
+            ) AS NVARCHAR(20)
+        ) AS department,
+
+        DATEADD(
+            SECOND,
+            DATEDIFF(
+                SECOND,
+                CAST('00:00:00' AS TIME),
+                e.create_time
+            ),
+            CAST(e.create_date AS DATETIME2(0))
+        ) AS created_at,
+
+        DATEADD(
+            SECOND,
+            DATEDIFF(
+                SECOND,
+                CAST('00:00:00' AS TIME),
+                e.last_update_time
+            ),
+            CAST(e.last_update_date AS DATETIME2(0))
+        ) AS updated_at,
+
+        CAST(
+            f.first_invoice_date AS DATETIME2(0)
+        ) AS first_invoice_date
+
+    FROM dbo.Employees AS e
+
+    LEFT JOIN FirstEmployeeInvoice AS f
+        ON e.number = f.employee
+)
+
+SELECT
+    employee_id,
+    name,
+    job_title,
+    department,
+    created_at,
+    updated_at,
+
+    CASE
+        WHEN first_invoice_date IS NOT NULL
+             AND first_invoice_date &lt; created_at
+            THEN first_invoice_date
+        ELSE created_at
+    END AS initial_valid_from
+
+FROM EmployeeSource;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimEmployees\Extract Employees.Connections[OleDbConnection]"
+                  connectionManagerID="{F580CCB9-A307-4D48-B8FC-C23C457213A5}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[employee_id]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]"
+                      name="employee_id"
+                      precision="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      length="100"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[job_title]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[job_title]"
+                      length="100"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[job_title]"
+                      name="job_title"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[department]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[department]"
+                      length="20"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[department]"
+                      name="department"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[updated_at]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[updated_at]"
+                      name="updated_at"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[initial_valid_from]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[initial_valid_from]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[initial_valid_from]"
+                      name="initial_valid_from"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[employee_id]"
+                      dataType="numeric"
+                      name="employee_id"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[job_title]"
+                      dataType="wstr"
+                      length="100"
+                      name="job_title" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[department]"
+                      dataType="wstr"
+                      length="20"
+                      name="department" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp2"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      name="updated_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].ExternalColumns[initial_valid_from]"
+                      dataType="dbTimeStamp2"
+                      name="initial_valid_from" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[employee_id]"
+                      dataType="numeric"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[employee_id]"
+                      name="employee_id"
+                      precision="6" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[name]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[job_title]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[job_title]"
+                      name="job_title" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[department]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[department]"
+                      name="department" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[updated_at]"
+                      name="updated_at" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[initial_valid_from]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[initial_valid_from]"
+                      name="initial_valid_from" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Insert DimEmployees"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Insert DimEmployees"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimEmployees]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimEmployees\Insert DimEmployees.Connections[OleDbConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[employee_id]"
+                      cachedDataType="numeric"
+                      cachedName="employee_id"
+                      cachedPrecision="6"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[employee_id]"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[employee_id]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[job_title]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="job_title"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[job_title]"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[job_title]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[created_at]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[updated_at]"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[updated_at]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[is_current]"
+                      cachedDataType="bool"
+                      cachedName="is_current"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[is_current]"
+                      lineageId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output].Columns[is_current]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[department]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="department"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[department]"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[department]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_from"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[valid_from]"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[valid_from]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].Columns[valid_to]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_to"
+                      externalMetadataColumnId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[valid_to]"
+                      lineageId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output].Columns[valid_to]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[employee_key]"
+                      dataType="i4"
+                      name="employee_key" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[employee_id]"
+                      dataType="numeric"
+                      name="employee_id"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[job_title]"
+                      dataType="wstr"
+                      length="100"
+                      name="job_title" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp2"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      name="updated_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      name="valid_from" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[valid_to]"
+                      dataType="dbTimeStamp2"
+                      name="valid_to" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[is_current]"
+                      dataType="bool"
+                      name="is_current" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input].ExternalColumns[department]"
+                      dataType="wstr"
+                      length="20"
+                      name="department" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Insert DimEmployees.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Insert DimEmployees.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Insert DimEmployees.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Insert DimEmployees.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Merge New and Historical Employees"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Merge New and Historical Employees"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3]"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3].Columns[employee_id]"
+                      cachedDataType="numeric"
+                      cachedName="employee_id"
+                      cachedPrecision="6"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[employee_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3].Columns[job_title]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="job_title"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[job_title]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[job_title]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3].Columns[department]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="department"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[department]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[department]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[updated_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[updated_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3].Columns[valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_from"
+                      lineageId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Output].Columns[valid_from]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[valid_from]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2].Columns[employee_id]"
+                      cachedDataType="numeric"
+                      cachedName="employee_id"
+                      cachedPrecision="6"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[employee_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2].Columns[job_title]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="job_title"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[job_title]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[job_title]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2].Columns[department]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="department"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[department]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[department]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[updated_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[updated_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2].Columns[valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="valid_from"
+                      lineageId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Output].Columns[valid_from]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[valid_from]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 1]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[employee_id]"
+                      dataType="numeric"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[employee_id]"
+                      name="employee_id"
+                      precision="6" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[name]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[job_title]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[job_title]"
+                      name="job_title" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[department]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[department]"
+                      name="department" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[updated_at]"
+                      name="updated_at" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1].Columns[valid_from]"
+                      name="valid_from" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\SCD DimEmployees"
+              componentClassID="Microsoft.SCD"
+              contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+              name="SCD DimEmployees"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SELECT statement used to create a schema rowset."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [created_at], [department], [employee_id], [job_title], [name], [updated_at],[is_current] FROM [dbo].[DimEmployees]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                  name="CurrentRowWhere">[is_current] = '1'</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                  name="UpdateChangingAttributeHistory">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                  name="FailOnFixedAttributeChange">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the column name for the inferred member."
+                  name="InferredMemberIndicator"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether inferred member updates are detected."
+                  name="EnableInferredMember">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                  name="FailOnLookupFailure">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies that all rows in the input are new or the transformation detects the change type."
+                  name="IncomingRowChangeType"
+                  typeConverter="IncomingRowChangeType">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Connections[LookupConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="Defines the connection to use for lookups in the dimension table"
+                  name="LookupConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]"
+                  name="Slowly Changing Dimension Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      externalMetadataColumnId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">4</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].Columns[department]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="department"
+                      externalMetadataColumnId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[department]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[department]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].Columns[employee_id]"
+                      cachedDataType="numeric"
+                      cachedName="employee_id"
+                      cachedPrecision="6"
+                      externalMetadataColumnId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[employee_id]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].Columns[job_title]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="job_title"
+                      externalMetadataColumnId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[job_title]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[job_title]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">3</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[name]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[name]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      externalMetadataColumnId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[updated_at]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[updated_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          name="ColumnType"
+                          typeConverter="ColumnType">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp2"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[department]"
+                      dataType="wstr"
+                      length="20"
+                      name="department" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[employee_id]"
+                      dataType="numeric"
+                      name="employee_id"
+                      precision="6" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[job_title]"
+                      dataType="wstr"
+                      length="100"
+                      name="job_title" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[updated_at]"
+                      dataType="dbTimeStamp2"
+                      name="updated_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input].ExternalColumns[is_current]"
+                      dataType="bool"
+                      name="is_current" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Outputs[Unchanged Output]"
+                  description="Unchanged rows"
+                  exclusionGroup="1"
+                  name="Unchanged Output"
+                  synchronousInputId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Outputs[New Output]"
+                  description="New rows"
+                  exclusionGroup="1"
+                  name="New Output"
+                  synchronousInputId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Outputs[Fixed Attribute Output]"
+                  description="Rows with changes in columns tagged FixedAttribute"
+                  exclusionGroup="1"
+                  name="Fixed Attribute Output"
+                  synchronousInputId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Outputs[Changing Attribute Updates Output]"
+                  description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                  exclusionGroup="1"
+                  name="Changing Attribute Updates Output"
+                  synchronousInputId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Outputs[Historical Attribute Inserts Output]"
+                  description="HistoricalAttribute (Type 2) changes result in these new rows"
+                  exclusionGroup="2"
+                  name="Historical Attribute Inserts Output"
+                  synchronousInputId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\SCD DimEmployees.Outputs[Inferred Member Updates Output]"
+                  description="Information to update unpopulated initial dimension row"
+                  exclusionGroup="1"
+                  name="Inferred Member Updates Output"
+                  synchronousInputId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Set Employee Validity"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Employee Validity"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Set Employee Validity.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Employee Validity.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output].Columns[is_current]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output].Columns[is_current]"
+                      name="is_current"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_BOOL)("1")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL)("1")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output].Columns[valid_to]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output].Columns[valid_to]"
+                      name="valid_to"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">NULL(DT_DBTIMESTAMP2,0)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">NULL(DT_DBTIMESTAMP2,0)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Employee Validity.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Set Expiration Date"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Expiration Date"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Set Expiration Date.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Expiration Date.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[is_current]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[is_current]"
+                      name="is_current"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_BOOL)("0")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL)("0")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[expiration_date]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[expiration_date]"
+                      name="expiration_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP2,0)@[System::StartTime]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,0)@[System::StartTime]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Expiration Date.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Set Historical Valid From"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Historical Valid From"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Set Historical Valid From.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Set Historical Valid From.Inputs[Derived Column Input].Columns[expiration_date]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="expiration_date"
+                      lineageId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[expiration_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Historical Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      name="valid_from"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output].Columns[expiration_date]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">expiration_date</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Historical Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Set Initial Valid From"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Set Initial Valid From"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Set Initial Valid From.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Set Initial Valid From.Inputs[Derived Column Input].Columns[initial_valid_from]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="initial_valid_from"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[initial_valid_from]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Initial Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Output].Columns[valid_from]"
+                      name="valid_from"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP2,0)#{Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[initial_valid_from]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP2,0)initial_valid_from</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load DimEmployees\Set Initial Valid From.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load DimEmployees\Update Employee Type 1"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update Employee Type 1"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimEmployees] 
+SET [name] = ?,[updated_at] = ? 
+WHERE [employee_id] = ? AND [is_current] = '1'</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load DimEmployees\Update Employee Type 1.Connections[OleDbConnection]"
+                  connectionManagerID="{9BBCA93D-E93E-4352-9193-DF13654EB30B}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MR_DataMart]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].Columns[employee_id]"
+                      cachedDataType="numeric"
+                      cachedName="employee_id"
+                      cachedPrecision="6"
+                      externalMetadataColumnId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].Columns[updated_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="updated_at"
+                      externalMetadataColumnId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output].Columns[updated_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="wstr"
+                      length="100"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="dbTimeStamp2"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">1073741889</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                      dataType="numeric"
+                      name="Param_2"
+                      precision="6">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load DimEmployees\Update Employee Type 1.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load DimEmployees\Update Employee Type 1.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Update Employee Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load DimEmployees\Update Employee Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load DimEmployees\Update Employee Type 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load DimEmployees.Paths[Changing Attribute Updates Output]"
+              endId="Package\Load DimEmployees\Update Employee Type 1.Inputs[OLE DB Command Input]"
+              name="Changing Attribute Updates Output"
+              startId="Package\Load DimEmployees\SCD DimEmployees.Outputs[Changing Attribute Updates Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[Derived Column Output]"
+              endId="Package\Load DimEmployees\Expire Historical Employee.Inputs[OLE DB Command Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimEmployees\Set Expiration Date.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[Derived Column Output1]"
+              endId="Package\Load DimEmployees\Insert DimEmployees.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load DimEmployees\Set Employee Validity.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[Derived Column Output2]"
+              endId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 3]"
+              name="Derived Column Output"
+              startId="Package\Load DimEmployees\Set Historical Valid From.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[Derived Column Output3]"
+              endId="Package\Load DimEmployees\Merge New and Historical Employees.Inputs[Union All Input 2]"
+              name="Derived Column Output"
+              startId="Package\Load DimEmployees\Set Initial Valid From.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[Historical Attribute Inserts Output]"
+              endId="Package\Load DimEmployees\Set Expiration Date.Inputs[Derived Column Input]"
+              name="Historical Attribute Inserts Output"
+              startId="Package\Load DimEmployees\SCD DimEmployees.Outputs[Historical Attribute Inserts Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[New Output]"
+              endId="Package\Load DimEmployees\Set Initial Valid From.Inputs[Derived Column Input]"
+              name="New Output"
+              startId="Package\Load DimEmployees\SCD DimEmployees.Outputs[New Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[OLE DB Command Output]"
+              endId="Package\Load DimEmployees\Set Historical Valid From.Inputs[Derived Column Input]"
+              name="OLE DB Command Output"
+              startId="Package\Load DimEmployees\Expire Historical Employee.Outputs[OLE DB Command Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[OLE DB Source Output]"
+              endId="Package\Load DimEmployees\SCD DimEmployees.Inputs[Slowly Changing Dimension Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load DimEmployees\Extract Employees.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load DimEmployees.Paths[Union All Output 1]"
+              endId="Package\Load DimEmployees\Set Employee Validity.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\Load DimEmployees\Merge New and Historical Employees.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{FA3C9955-F180-4A4D-94D7-345E60D90B9C}"
+      DTS:From="Package\Load DimCustomers"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load DimEmployees" />
+  </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
 <!--If you manually edit this section and make a mistake, you can delete it. -->
@@ -2071,11 +3779,37 @@ WHERE [customer_id] = ? AND [valid_to] IS NULL AND [is_current] = 1</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="172.8,41.6"
           Id="Package\Load DimCustomers"
           TopLeft="80.000000170299,60.4117646529291" />
+        <NodeLayout
+          Size="173.6,41.6"
+          Id="Package\Load DimEmployees"
+          TopLeft="84.2857144651365,154.470588099895" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="168.742857317718,102.011764652929">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,52.4588234469656"
+              Start="0,0"
+              End="0,44.9588234469656">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,44.9588234469656" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -2414,6 +4148,19 @@ WHERE [customer_id] = ? AND [valid_to] IS NULL AND [is_current] = 1</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
+    design-time-name="Package\Load DimCustomers\Insert DimCustomers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\Load DimCustomers\Extract Customers and Zones">
     <Properties>
       <Property>
@@ -2516,8 +4263,421 @@ WHERE [customer_id] = ? AND [valid_to] IS NULL AND [is_current] = 1</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load DimEmployees">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Load DimEmployees\Extract Employees"
+          TopLeft="148.5,5.49999999999995" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Load DimEmployees\SCD DimEmployees"
+          TopLeft="145.7,107.1" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[OLE DB Source Output]"
+          TopLeft="230.9,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Load DimEmployees\Set Expiration Date"
+          TopLeft="17.5,208.7" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[Historical Attribute Inserts Output]"
+          TopLeft="190.3,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-88.4,59.9999999999999"
+              Start="0,0"
+              End="-88.4,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.6163328197226" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.6163328197226"
+                    Point2="0,20.6163328197226"
+                    Point3="-4,20.6163328197226" />
+                  <mssgle:LineSegment
+                    End="-84.4,20.6163328197226" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-84.4,20.6163328197226"
+                    Point2="-88.4,20.6163328197226"
+                    Point3="-88.4,24.6163328197226" />
+                  <mssgle:LineSegment
+                    End="-88.4,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-119.25638671875,25.6163328197226,150.1127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="202.4,41.6"
+          Id="Package\Load DimEmployees\Expire Historical Employee"
+          TopLeft="5.50000000000003,310.3" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[Derived Column Output]"
+          TopLeft="104.3,250.3">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="252,41.6"
+          Id="Package\Load DimEmployees\Merge New and Historical Employees"
+          TopLeft="171.614285715806,499.441176416294" />
+        <NodeLayout
+          Size="180,41.6"
+          Id="Package\Load DimEmployees\Set Employee Validity"
+          TopLeft="209.700000127724,599.511764652927" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[Union All Output 1]"
+          TopLeft="298.657142921765,541.041176416294">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.4705882366346"
+              Start="0,0"
+              End="0,50.9705882366346">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.9705882366346" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\Load DimEmployees\Insert DimEmployees"
+          TopLeft="203.271428685468,702.641176416292" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[Derived Column Output1]"
+          TopLeft="296.085714406596,641.111764652927">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,61.5294117633653"
+              Start="0,0"
+              End="0,54.0294117633653">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.0294117633653" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="196.8,41.6"
+          Id="Package\Load DimEmployees\Update Employee Type 1"
+          TopLeft="291.7,208.7" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[Changing Attribute Updates Output]"
+          TopLeft="271.5,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="118.6,59.9999999999999"
+              Start="0,0"
+              End="118.6,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.6163328197226" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.6163328197226"
+                    Point2="0,20.6163328197226"
+                    Point3="4,20.6163328197226" />
+                  <mssgle:LineSegment
+                    End="114.6,20.6163328197226" />
+                  <mssgle:CubicBezierSegment
+                    Point1="114.6,20.6163328197226"
+                    Point2="118.6,20.6163328197226"
+                    Point3="118.6,24.6163328197226" />
+                  <mssgle:LineSegment
+                    End="118.6,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-19.23390625,25.6163328197226,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="193.6,41.6"
+          Id="Package\Load DimEmployees\Set Historical Valid From"
+          TopLeft="15.7142857477373,405.058823321621" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[OLE DB Command Output]"
+          TopLeft="109.607142873869,351.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.1588233216208"
+              Start="0,0"
+              End="0,45.6588233216208">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.6588233216208" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[Derived Column Output2]"
+          TopLeft="112.514285747737,446.658823321621">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="144.433333301402,52.7823530946733"
+              Start="0,0"
+              End="144.433333301402,45.2823530946733">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.4696048419346" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.4696048419346"
+                    Point2="0,31.4696048419346"
+                    Point3="4,31.4696048419346" />
+                  <mssgle:LineSegment
+                    End="140.433333301402,31.4696048419346" />
+                  <mssgle:CubicBezierSegment
+                    Point1="140.433333301402,31.4696048419346"
+                    Point2="144.433333301402,31.4696048419346"
+                    Point3="144.433333301402,35.4696048419346" />
+                  <mssgle:LineSegment
+                    End="144.433333301402,45.2823530946733" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176.8,41.6"
+          Id="Package\Load DimEmployees\Set Initial Valid From"
+          TopLeft="293.571429196365,318.564705733548" />
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[New Output]"
+          TopLeft="230.9,148.7">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="151.071429196365,169.864705733548"
+              Start="0,0"
+              End="151.071429196365,162.364705733548">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,127.579411649415" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,127.579411649415"
+                    Point2="0,131.579411649415"
+                    Point3="4,131.579411649415" />
+                  <mssgle:LineSegment
+                    End="147.071429196365,131.579411649415" />
+                  <mssgle:CubicBezierSegment
+                    Point1="147.071429196365,131.579411649415"
+                    Point2="151.071429196365,131.579411649415"
+                    Point3="151.071429196365,135.579411649415" />
+                  <mssgle:LineSegment
+                    End="151.071429196365,162.364705733548" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="48.4443278794325,136.579411649415,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load DimEmployees.Paths[Derived Column Output3]"
+          TopLeft="381.971429196365,360.164705733548">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-43.690476813892,139.276470682746"
+              Start="0,0"
+              End="-43.690476813892,131.776470682746">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,79.0386528676311" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,79.0386528676311"
+                    Point2="0,83.0386528676311"
+                    Point3="-4,83.0386528676311" />
+                  <mssgle:LineSegment
+                    End="-39.690476813892,83.0386528676311" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-39.690476813892,83.0386528676311"
+                    Point2="-43.690476813892,83.0386528676311"
+                    Point3="-43.690476813892,87.0386528676311" />
+                  <mssgle:LineSegment
+                    End="-43.690476813892,131.776470682746" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load DimCustomers\Insert DimCustomers">
+    design-time-name="Package\Load DimEmployees\Extract Employees">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimEmployees\SCD DimEmployees">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{9BBCA93D-E93E-4352-9193-DF13654EB30B}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimEmployees]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Employees.Outputs[OLE DB Source Output].Columns[created_at]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;created_at&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;FixedAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Employees.Outputs[OLE DB Source Output].Columns[department]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;department&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Employees.Outputs[OLE DB Source Output].Columns[employee_id]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;employee_id&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Employees.Outputs[OLE DB Source Output].Columns[job_title]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;job_title&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Employees.Outputs[OLE DB Source Output].Columns[name]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;name&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;Extract Employees.Outputs[OLE DB Source Output].Columns[updated_at]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;updated_at&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Union All&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column 1&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;true&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn&gt;is_current&lt;/CurrentIndicatorColumn&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent&gt;1&lt;/ValueCurrent&gt;
+  &lt;ValueExpired&gt;0&lt;/ValueExpired&gt;
+  &lt;StartDateColumn /&gt;
+  &lt;EndDateColumn /&gt;
+  &lt;DateVariable /&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load DimEmployees\Insert DimEmployees">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
