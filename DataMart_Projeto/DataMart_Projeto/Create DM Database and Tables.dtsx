@@ -5,14 +5,15 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="MARIC1603"
   DTS:CreatorName="MARIC1603\maria"
+  DTS:DelayValidation="True"
   DTS:DTSID="{70E032CD-DF9D-46C7-96EE-3A67CF28A413}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Create DM Database and Tables"
   DTS:PackageType="5"
-  DTS:VersionBuild="11"
-  DTS:VersionGUID="{3E39E5C8-2F8D-4F14-9691-C97E55D81691}">
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{5F0315A7-BC60-43DF-829C-851E53C2D2AC}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -230,6 +231,17 @@
           Size="284,160"
           Id="Package\Foreach DM Create Dimension Script"
           TopLeft="129.761905073613,168.235293970182" />
+        <NodeLayout
+          Size="187.2,41.6"
+          Id="Package\Foreach DM Create Fact Script\Execute DM Fact Script"
+          TopLeft="30.5142860670479,25.0941174399379" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="284,116.8"
+          Size="284,160"
+          Id="Package\Foreach DM Create Fact Script"
+          TopLeft="129.761905073613,388.235293970182" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="271.761905073613,82.8941176108629">
@@ -252,17 +264,6 @@
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="187.2,41.6"
-          Id="Package\Foreach DM Create Fact Script\Execute DM Fact Script"
-          TopLeft="30.5142860670479,25.0941174399379" />
-        <ContainerLayout
-          HeaderHeight="43"
-          IsExpanded="True"
-          PanelSize="284,116.8"
-          Size="284,160"
-          Id="Package\Foreach DM Create Fact Script"
-          TopLeft="129.761905073613,388.235293970182" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
           TopLeft="271.761905073613,328.235293970182">

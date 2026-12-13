@@ -5,14 +5,15 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="MARIC1603"
   DTS:CreatorName="MARIC1603\maria"
+  DTS:DelayValidation="True"
   DTS:DTSID="{E1BCA1C5-46CE-404A-BA37-730251810400}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Fact Dimensions"
   DTS:PackageType="5"
-  DTS:VersionBuild="32"
-  DTS:VersionGUID="{8571BDC4-F83D-4169-A507-33ECC45AF74F}">
+  DTS:VersionBuild="34"
+  DTS:VersionGUID="{BF9F8B56-7B2D-44D3-8400-ADCFF6BB347F}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -88,6 +89,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear FactInvoicesDQP"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Execute SQL Task"
       DTS:DTSID="{4FDA40E2-6DAB-4A01-9A69-2C81A987A625}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -105,6 +107,7 @@
     <DTS:Executable
       DTS:refId="Package\Load FactCurrencyConversion"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{CFE0EC60-7E95-4D09-9F71-0ED50CBA6F86}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -1195,6 +1198,7 @@ where [refTable].[currency_code] = ?</property>
     <DTS:Executable
       DTS:refId="Package\Load FactInvoices"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{E8AA2241-16BC-42C0-A77A-9B60F114602D}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -6154,12 +6158,12 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
               name="Derived Column Output"
               startId="Package\Load FactInvoices\Calculate EUR Measures.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Derived Column Output5]"
+              refId="Package\Load FactInvoices.Paths[Derived Column Output1]"
               endId="Package\Load FactInvoices\Union All DQP.Inputs[Union All Input 3]"
               name="Derived Column Output"
               startId="Package\Load FactInvoices\Add Lookup CurrencyKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Derived Column Output4]"
+              refId="Package\Load FactInvoices.Paths[Derived Column Output2]"
               endId="Package\Load FactInvoices\Union All DQP.Inputs[Union All Input 5]"
               name="Derived Column Output"
               startId="Package\Load FactInvoices\Add Lookup EmployeeKey Failure DQP.Outputs[Derived Column Output]" />
@@ -6169,62 +6173,62 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
               name="Derived Column Output"
               startId="Package\Load FactInvoices\Add Lookup ProductKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Derived Column Output6]"
+              refId="Package\Load FactInvoices.Paths[Derived Column Output4]"
               endId="Package\Load FactInvoices\Union All DQP.Inputs[Union All Input 6]"
               name="Derived Column Output"
               startId="Package\Load FactInvoices\Add Lookup ExchangeRate Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Derived Column Output2]"
+              refId="Package\Load FactInvoices.Paths[Derived Column Output5]"
               endId="Package\Load FactInvoices\Union All DQP.Inputs[Union All Input 2]"
               name="Derived Column Output"
               startId="Package\Load FactInvoices\Add Lookup CustomerKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Derived Column Output1]"
+              refId="Package\Load FactInvoices.Paths[Derived Column Output6]"
               endId="Package\Load FactInvoices\Union All DQP.Inputs[Union All Input 1]"
               name="Derived Column Output"
               startId="Package\Load FactInvoices\Add Lookup DateKey Failure DQP.Outputs[Derived Column Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup Match Output]"
-              endId="Package\Load FactInvoices\Lookup Customer.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load FactInvoices\Lookup Invoice Date.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load FactInvoices.Paths[Lookup Match Output1]"
-              endId="Package\Load FactInvoices\Lookup Employee.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load FactInvoices\Lookup Customer.Outputs[Lookup Match Output]" />
-            <path
-              refId="Package\Load FactInvoices.Paths[Lookup Match Output2]"
+              refId="Package\Load FactInvoices.Paths[Lookup Match Output5]"
               endId="Package\Load FactInvoices\Lookup Product.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactInvoices\Lookup Employee.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup Match Output3]"
-              endId="Package\Load FactInvoices\Lookup Currency.Inputs[Lookup Input]"
-              name="Lookup Match Output"
-              startId="Package\Load FactInvoices\Lookup Product.Outputs[Lookup Match Output]" />
-            <path
               refId="Package\Load FactInvoices.Paths[Lookup Match Output4]"
+              endId="Package\Load FactInvoices\Lookup Customer.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactInvoices\Lookup Invoice Date.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactInvoices.Paths[Lookup Match Output3]"
+              endId="Package\Load FactInvoices\Lookup Employee.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactInvoices\Lookup Customer.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactInvoices.Paths[Lookup Match Output1]"
               endId="Package\Load FactInvoices\Lookup Exchange Rate.Inputs[Lookup Input]"
               name="Lookup Match Output"
               startId="Package\Load FactInvoices\Lookup Currency.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup Match Output5]"
+              refId="Package\Load FactInvoices.Paths[Lookup Match Output]"
               endId="Package\Load FactInvoices\Calculate EUR Measures.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Load FactInvoices\Lookup Exchange Rate.Outputs[Lookup Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup No Match Output6]"
+              refId="Package\Load FactInvoices.Paths[Lookup Match Output2]"
+              endId="Package\Load FactInvoices\Lookup Currency.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load FactInvoices\Lookup Product.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load FactInvoices.Paths[Lookup No Match Output]"
               endId="Package\Load FactInvoices\Add Lookup ExchangeRate Failure DQP.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Load FactInvoices\Lookup Exchange Rate.Outputs[Lookup No Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup No Match Output2]"
+              refId="Package\Load FactInvoices.Paths[Lookup No Match Output1]"
               endId="Package\Load FactInvoices\Add Lookup CustomerKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Load FactInvoices\Lookup Customer.Outputs[Lookup No Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup No Match Output4]"
+              refId="Package\Load FactInvoices.Paths[Lookup No Match Output2]"
               endId="Package\Load FactInvoices\Add Lookup ProductKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Load FactInvoices\Lookup Product.Outputs[Lookup No Match Output]" />
@@ -6234,17 +6238,17 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
               name="Lookup No Match Output"
               startId="Package\Load FactInvoices\Lookup Employee.Outputs[Lookup No Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup No Match Output1]"
+              refId="Package\Load FactInvoices.Paths[Lookup No Match Output4]"
               endId="Package\Load FactInvoices\Add Lookup DateKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Load FactInvoices\Lookup Invoice Date.Outputs[Lookup No Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup No Match Output]"
+              refId="Package\Load FactInvoices.Paths[Lookup No Match Output5]"
               endId="Package\Load FactInvoices\Insert FactInvoices.Inputs[OLE DB Destination Input]"
               name="Lookup No Match Output"
               startId="Package\Load FactInvoices\Lookup Existing Invoice Line.Outputs[Lookup No Match Output]" />
             <path
-              refId="Package\Load FactInvoices.Paths[Lookup No Match Output5]"
+              refId="Package\Load FactInvoices.Paths[Lookup No Match Output6]"
               endId="Package\Load FactInvoices\Add Lookup CurrencyKey Failure DQP.Inputs[Derived Column Input]"
               name="Lookup No Match Output"
               startId="Package\Load FactInvoices\Lookup Currency.Outputs[Lookup No Match Output]" />
@@ -6294,6 +6298,10 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
       <GraphLayout
         Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
+          Size="184.8,41.6"
+          Id="Package\Clear FactInvoicesDQP"
+          TopLeft="129.28571456093,159.823529271673" />
+        <NodeLayout
           Size="217.6,41.6"
           Id="Package\Load FactCurrencyConversion"
           TopLeft="107.142857370936,66.5294117063903" />
@@ -6301,10 +6309,6 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
           Size="162.4,41.6"
           Id="Package\Load FactInvoices"
           TopLeft="135.714286003186,258.470588008734" />
-        <NodeLayout
-          Size="184.8,41.6"
-          Id="Package\Clear FactInvoicesDQP"
-          TopLeft="129.28571456093,159.823529271673" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="218.814285965933,108.12941170639">
@@ -6496,7 +6500,9 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -6613,37 +6619,57 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
       <GraphLayout
         Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="161.6,41.6"
-          Id="Package\Load FactInvoices\Lookup Employee"
-          TopLeft="265.999996036291,297.999995559454" />
+          Size="144,41.6"
+          Id="Package\Load FactInvoices\Union All DQP"
+          TopLeft="897.942858648179,362.776470580192" />
         <NodeLayout
-          Size="157.6,41.6"
-          Id="Package\Load FactInvoices\Lookup Currency"
-          TopLeft="277.999995857477,486.999992743135" />
+          Size="203.2,41.6"
+          Id="Package\Load FactInvoices\Add Lookup EmployeeKey Failure DQP"
+          TopLeft="593.342857998914,297.235293867627" />
+        <NodeLayout
+          Size="188.8,41.6"
+          Id="Package\Load FactInvoices\Insert FactInvoicesDQP"
+          TopLeft="1158.94285778604,363.282352912354" />
         <NodeLayout
           Size="175.2,41.6"
           Id="Package\Load FactInvoices\Lookup Invoice Date"
           TopLeft="259.999996125698,110.999998345971" />
         <NodeLayout
-          Size="178.4,41.6"
-          Id="Package\Load FactInvoices\Extract Invoices Data"
-          TopLeft="256.999996170402,25.9999996125698" />
+          Size="193.6,41.6"
+          Id="Package\Load FactInvoices\Add Lookup DateKey Failure DQP"
+          TopLeft="586.666657924652,109.235292479189" />
         <NodeLayout
           Size="191.2,41.6"
           Id="Package\Load FactInvoices\Calculate EUR Measures"
           TopLeft="260.999996110797,667.99999243021" />
         <NodeLayout
-          Size="185.6,41.6"
-          Id="Package\Load FactInvoices\Lookup Exchange Rate"
-          TopLeft="261.999996095896,576.799994754791" />
+          Size="161.6,41.6"
+          Id="Package\Load FactInvoices\Lookup Employee"
+          TopLeft="265.999996036291,297.999995559454" />
         <NodeLayout
-          Size="212,41.6"
-          Id="Package\Load FactInvoices\Lookup Existing Invoice Line"
-          TopLeft="251.999996244907,751.59999204278" />
+          Size="178.4,41.6"
+          Id="Package\Load FactInvoices\Extract Invoices Data"
+          TopLeft="256.999996170402,25.9999996125698" />
         <NodeLayout
           Size="152,41.6"
           Id="Package\Load FactInvoices\Lookup Product"
           TopLeft="274.999995902181,399.999994039535" />
+        <NodeLayout
+          Size="157.6,41.6"
+          Id="Package\Load FactInvoices\Lookup Currency"
+          TopLeft="277.999995857477,486.999992743135" />
+        <NodeLayout
+          Size="203.2,41.6"
+          Id="Package\Load FactInvoices\Add Lookup CustomerKey Failure DQP"
+          TopLeft="582.914286726957,206.470588054315" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\Load FactInvoices\Add Lookup ProductKey Failure DQP"
+          TopLeft="592.114282567404,402.682345888648" />
+        <NodeLayout
+          Size="185.6,41.6"
+          Id="Package\Load FactInvoices\Lookup Exchange Rate"
+          TopLeft="261.999996095896,576.799994754791" />
         <NodeLayout
           Size="160.8,41.6"
           Id="Package\Load FactInvoices\Lookup Customer"
@@ -6653,53 +6679,39 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
           Id="Package\Load FactInvoices\Insert FactInvoices"
           TopLeft="272.999995931983,840.199992474914" />
         <NodeLayout
-          Size="193.6,41.6"
-          Id="Package\Load FactInvoices\Add Lookup DateKey Failure DQP"
-          TopLeft="586.666657924652,109.235292479189" />
+          Size="208,41.6"
+          Id="Package\Load FactInvoices\Add Lookup CurrencyKey Failure DQP"
+          TopLeft="597.257143608283,491.45882327604" />
+        <NodeLayout
+          Size="204,41.6"
+          Id="Package\Load FactInvoices\Add Lookup ExchangeRate Failure DQP"
+          TopLeft="598.628572389544,575.611764561769" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\Load FactInvoices\Lookup Existing Invoice Line"
+          TopLeft="251.999996244907,751.59999204278" />
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup Match Output]"
-          TopLeft="345.999996095896,152.599998345971">
+          Id="Package\Load FactInvoices.Paths[Union All Output 1]"
+          TopLeft="1041.94285864818,383.829411746273">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,50.3999986290932"
+              EndConnector="116.999999137861,0"
               Start="0,0"
-              End="0,42.8999986290932">
+              End="109.499999137861,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,42.8999986290932" />
+                    End="109.499999137861,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,15.6453118145466,96.3827734375,11.609375"
+              BoundingBox="0,0,0,0"
               RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Derived Column Output]"
-          TopLeft="357.299996177852,709.59999243021">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,41.9999996125697"
-              Start="0,0"
-              End="0,34.4999996125697">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,34.4999996125697" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -6721,35 +6733,37 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup No Match Output1]"
-          TopLeft="435.199996125698,130.91764541258">
+          Id="Package\Load FactInvoices.Paths[Lookup No Match Output6]"
+          TopLeft="435.599995857477,510.029408009588">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="151.466661798954,0"
+              EndConnector="161.657147750806,0"
               Start="0,0"
-              End="143.966661798954,0">
+              End="154.157147750806,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="143.966661798954,0" />
+                    End="154.157147750806,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="16.176944180727,5,111.6127734375,11.609375"
+              BoundingBox="21.2721871566531,5,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup No Match Output]"
+          Id="Package\Load FactInvoices.Paths[Lookup No Match Output5]"
           TopLeft="357.499996088445,793.19999204278">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6773,157 +6787,29 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup Match Output5]"
-          TopLeft="355.699996103346,618.399994754791">
+          Id="Package\Load FactInvoices.Paths[Lookup No Match Output4]"
+          TopLeft="435.199996125698,130.91764541258">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,49.5999976754191"
+              EndConnector="151.466661798954,0"
               Start="0,0"
-              End="0,42.0999976754191">
+              End="143.966661798954,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,42.0999976754191" />
+                    End="143.966661798954,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,15.2453113377095,96.3827734375,11.609375"
+              BoundingBox="16.176944180727,5,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup Match Output4]"
-          TopLeft="355.799995976686,528.599992743135">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,48.2000020116566"
-              Start="0,0"
-              End="0,40.7000020116566">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,40.7000020116566" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,14.5453135058283,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup Match Output3]"
-          TopLeft="353.899995879829,441.599994039535">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,45.3999987035991"
-              Start="0,0"
-              End="0,37.8999987035991">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,37.8999987035991" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,13.1453118517996,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup Match Output2]"
-          TopLeft="348.899995969236,339.599995559454">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60.3999984800815"
-              Start="0,0"
-              End="0,52.8999984800815">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.8999984800815" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,20.6453117400407,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup Match Output1]"
-          TopLeft="345.599996051192,244.599996975064">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,53.3999985843897"
-              Start="0,0"
-              End="0,45.8999985843897">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,45.8999985843897" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-48.19138671875,17.1453117921948,96.3827734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="203.2,41.6"
-          Id="Package\Load FactInvoices\Add Lookup CustomerKey Failure DQP"
-          TopLeft="582.914286726957,206.470588054315" />
-        <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup No Match Output2]"
-          TopLeft="424.799996066093,225.535292514689">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="158.114290660864,0"
-              Start="0,0"
-              End="150.614290660864,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="150.614290660864,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="19.5007586116818,5,111.6127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="203.2,41.6"
-          Id="Package\Load FactInvoices\Add Lookup EmployeeKey Failure DQP"
-          TopLeft="593.342857998914,297.235293867627" />
         <EdgeLayout
           Id="Package\Load FactInvoices.Paths[Lookup No Match Output3]"
           TopLeft="427.599996036291,318.417644713541">
@@ -6948,12 +6834,8 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="194.4,41.6"
-          Id="Package\Load FactInvoices\Add Lookup ProductKey Failure DQP"
-          TopLeft="592.114282567404,402.682345888648" />
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup No Match Output4]"
+          Id="Package\Load FactInvoices.Paths[Lookup No Match Output2]"
           TopLeft="426.999995902181,422.141169964092">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -6976,40 +6858,32 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="208,41.6"
-          Id="Package\Load FactInvoices\Add Lookup CurrencyKey Failure DQP"
-          TopLeft="597.257143608283,491.45882327604" />
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup No Match Output5]"
-          TopLeft="435.599995857477,510.029408009588">
+          Id="Package\Load FactInvoices.Paths[Lookup No Match Output1]"
+          TopLeft="424.799996066093,225.535292514689">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="161.657147750806,0"
+              EndConnector="158.114290660864,0"
               Start="0,0"
-              End="154.157147750806,0">
+              End="150.614290660864,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="154.157147750806,0" />
+                    End="150.614290660864,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="21.2721871566531,5,111.6127734375,11.609375"
+              BoundingBox="19.5007586116818,5,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="204,41.6"
-          Id="Package\Load FactInvoices\Add Lookup ExchangeRate Failure DQP"
-          TopLeft="598.628572389544,575.611764561769" />
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Lookup No Match Output6]"
+          Id="Package\Load FactInvoices.Paths[Lookup No Match Output]"
           TopLeft="447.599996095896,597.00587965828">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7032,12 +6906,152 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="144,41.6"
-          Id="Package\Load FactInvoices\Union All DQP"
-          TopLeft="897.942858648179,362.776470580192" />
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Derived Column Output1]"
+          Id="Package\Load FactInvoices.Paths[Lookup Match Output5]"
+          TopLeft="348.899995969236,339.599995559454">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.3999984800815"
+              Start="0,0"
+              End="0,52.8999984800815">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.8999984800815" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,20.6453117400407,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactInvoices.Paths[Lookup Match Output4]"
+          TopLeft="345.999996095896,152.599998345971">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.3999986290932"
+              Start="0,0"
+              End="0,42.8999986290932">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.8999986290932" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,15.6453118145466,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactInvoices.Paths[Lookup Match Output3]"
+          TopLeft="345.599996051192,244.599996975064">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.3999985843897"
+              Start="0,0"
+              End="0,45.8999985843897">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.8999985843897" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,17.1453117921948,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactInvoices.Paths[Lookup Match Output2]"
+          TopLeft="353.899995879829,441.599994039535">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45.3999987035991"
+              Start="0,0"
+              End="0,37.8999987035991">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.8999987035991" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,13.1453118517996,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactInvoices.Paths[Lookup Match Output1]"
+          TopLeft="355.799995976686,528.599992743135">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.2000020116566"
+              Start="0,0"
+              End="0,40.7000020116566">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.7000020116566" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,14.5453135058283,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactInvoices.Paths[Lookup Match Output]"
+          TopLeft="355.699996103346,618.399994754791">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,49.5999976754191"
+              Start="0,0"
+              End="0,42.0999976754191">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.0999976754191" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,15.2453113377095,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactInvoices.Paths[Derived Column Output6]"
           TopLeft="683.466657924652,150.835292479189">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7067,11 +7081,13 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Derived Column Output2]"
+          Id="Package\Load FactInvoices.Paths[Derived Column Output5]"
           TopLeft="684.514286726957,248.070588054315">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7101,7 +7117,45 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load FactInvoices.Paths[Derived Column Output4]"
+          TopLeft="700.628572389544,575.611764561769">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="246.647619591968,-171.235293981577"
+              Start="0,0"
+              End="246.647619591968,-163.735293981577">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-25.7297995944155" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-25.7297995944155"
+                    Point2="0,-29.7297995944155"
+                    Point3="4,-29.7297995944155" />
+                  <mssgle:LineSegment
+                    End="242.647619591968,-29.7297995944155" />
+                  <mssgle:CubicBezierSegment
+                    Point1="242.647619591968,-29.7297995944155"
+                    Point2="246.647619591968,-29.7297995944155"
+                    Point3="246.647619591968,-33.7297995944155" />
+                  <mssgle:LineSegment
+                    End="246.647619591968,-163.735293981577" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7135,11 +7189,13 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Derived Column Output4]"
+          Id="Package\Load FactInvoices.Paths[Derived Column Output2]"
           TopLeft="694.942857998914,338.835293867627">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7169,11 +7225,13 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Derived Column Output5]"
+          Id="Package\Load FactInvoices.Paths[Derived Column Output1]"
           TopLeft="701.257143608283,491.45882327604">
           <EdgeLayout.Curve>
             <mssgle:Curve
@@ -7203,174 +7261,53 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Derived Column Output6]"
-          TopLeft="700.628572389544,575.611764561769">
+          Id="Package\Load FactInvoices.Paths[Derived Column Output]"
+          TopLeft="357.299996177852,709.59999243021">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="246.647619591968,-171.235293981577"
+              EndConnector="0,41.9999996125697"
               Start="0,0"
-              End="246.647619591968,-163.735293981577">
+              End="0,34.4999996125697">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-25.7297995944155" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,-25.7297995944155"
-                    Point2="0,-29.7297995944155"
-                    Point3="4,-29.7297995944155" />
-                  <mssgle:LineSegment
-                    End="242.647619591968,-29.7297995944155" />
-                  <mssgle:CubicBezierSegment
-                    Point1="242.647619591968,-29.7297995944155"
-                    Point2="246.647619591968,-29.7297995944155"
-                    Point3="246.647619591968,-33.7297995944155" />
-                  <mssgle:LineSegment
-                    End="246.647619591968,-163.735293981577" />
+                    End="0,34.4999996125697" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="188.8,41.6"
-          Id="Package\Load FactInvoices\Insert FactInvoicesDQP"
-          TopLeft="1158.94285778604,363.282352912354" />
-        <EdgeLayout
-          Id="Package\Load FactInvoices.Paths[Union All Output 1]"
-          TopLeft="1041.94285864818,383.829411746273">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="116.999999137861,0"
-              Start="0,0"
-              End="109.499999137861,0">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="109.499999137861,0" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactInvoices\Lookup Employee">
+    design-time-name="Package\Load FactInvoices\Insert FactInvoicesDQP">
     <Properties>
       <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
+        <Name>DataSourceViewID</Name>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactInvoices\Lookup Currency">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Load FactInvoices\Lookup Invoice Date">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactInvoices\Extract Invoices Data">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactInvoices\Lookup Exchange Rate">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load FactInvoices\Lookup Existing Invoice Line">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -7393,12 +7330,12 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactInvoices\Lookup Product">
+    design-time-name="Package\Load FactInvoices\Lookup Employee">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
         <Value
-          type="q2:boolean">false</Value>
+          type="q2:string">false</Value>
       </Property>
       <Property>
         <Name>UsedTableName</Name>
@@ -7408,7 +7345,84 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q4:int">0</Value>
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactInvoices\Extract Invoices Data">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactInvoices\Lookup Product">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactInvoices\Lookup Currency">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load FactInvoices\Lookup Exchange Rate">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
       </Property>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -7452,15 +7466,25 @@ where [refTable].[invoice_date] = ? and [refTable].[product_id] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load FactInvoices\Insert FactInvoicesDQP">
+    design-time-name="Package\Load FactInvoices\Lookup Existing Invoice Line">
     <Properties>
       <Property>
-        <Name>DataSourceViewID</Name>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q2:string">Table</Value>
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

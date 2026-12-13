@@ -5,14 +5,15 @@
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="MARIC1603"
   DTS:CreatorName="MARIC1603\maria"
+  DTS:DelayValidation="True"
   DTS:DTSID="{DE8AACDA-6521-4E7B-9B6E-336B21B2A616}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
   DTS:ObjectName="Load Staging Area"
   DTS:PackageType="5"
-  DTS:VersionBuild="21"
-  DTS:VersionGUID="{73DFDB0C-BB54-4A63-B2B4-3EE5C8617002}">
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{27D4185D-6F75-4798-A491-1886EA967EA0}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -20,13 +21,14 @@
     <DTS:Executable
       DTS:refId="Package\Clear Categories"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Categories table in Staging Area"
       DTS:DTSID="{14FA03D6-42D7-41D6-A0FE-BB65BDEDDC05}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Clear Categories"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="1">
+      DTS:ThreadHint="2">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -37,6 +39,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear Customers"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Customers table in Staging Area"
       DTS:DTSID="{39664DFB-F9CD-448C-9D81-AE090154D6E8}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -54,6 +57,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear Employees"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Employees table in Staging Area"
       DTS:DTSID="{090D0555-6C0A-4460-A8A9-BAD790D53CDC}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -71,6 +75,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear Families"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Families table in Staging Area"
       DTS:DTSID="{B8170353-2BEC-4056-8C56-439AF34B6A5A}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -88,6 +93,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear Invoices"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Invoices table in Staging Area"
       DTS:DTSID="{1B639A5A-B468-44D5-8F29-80FC226AE1B9}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -105,6 +111,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear InvoicesLines"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear InvoicesLines table in Staging Area"
       DTS:DTSID="{C47A0F53-D900-45FE-831C-81252A541A3C}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -122,6 +129,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear Products"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Products table in Staging Area"
       DTS:DTSID="{92515C28-CA9C-4293-A32B-66282B4212D5}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -139,6 +147,7 @@
     <DTS:Executable
       DTS:refId="Package\Clear Suppliers"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Suppliers table in Staging Area"
       DTS:DTSID="{A31A5D81-9B8F-4444-AAFE-41611945B7A4}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
@@ -156,13 +165,14 @@
     <DTS:Executable
       DTS:refId="Package\Clear Zones"
       DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
       DTS:Description="Clear Zones table in Staging Area"
       DTS:DTSID="{03AD1727-CC61-4A27-8334-3D66346AE75A}"
       DTS:ExecutableType="Microsoft.ExecuteSQLTask"
       DTS:LocaleID="-1"
       DTS:ObjectName="Clear Zones"
       DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
-      DTS:ThreadHint="2">
+      DTS:ThreadHint="1">
       <DTS:Variables />
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
@@ -173,6 +183,7 @@
     <DTS:Executable
       DTS:refId="Package\Load Categories"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{9A68C721-519B-4A2D-BBB5-949E4A00C8F5}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -459,6 +470,7 @@ FROM dbo.categories;</property>
     <DTS:Executable
       DTS:refId="Package\Load Customers"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{83710EE9-388A-4CC9-8569-8C90332B1ADF}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -1404,6 +1416,7 @@ FROM dbo.customers;</property>
     <DTS:Executable
       DTS:refId="Package\Load Employees"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{C4EE9822-0741-47B0-92F2-48E6EF0FD278}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -2009,6 +2022,7 @@ FROM dbo.employees;</property>
     <DTS:Executable
       DTS:refId="Package\Load Families"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{AFF18001-1C91-457D-BE38-4BC9483217E0}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -2470,6 +2484,7 @@ FROM dbo.families;</property>
     <DTS:Executable
       DTS:refId="Package\Load Invoices"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{8D456380-1E55-43B2-9506-C008B2E069D9}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -3210,6 +3225,7 @@ FROM dbo.invoices;</property>
     <DTS:Executable
       DTS:refId="Package\Load InvoicesLines"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{171F5FBF-B602-4D01-A474-39911E20DB62}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -3826,6 +3842,7 @@ FROM dbo.invoices_lines;</property>
     <DTS:Executable
       DTS:refId="Package\Load Products"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{C692CC77-A0B0-46CD-8CFB-D7BB36B2A7DD}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -4576,6 +4593,7 @@ FROM dbo.products;</property>
     <DTS:Executable
       DTS:refId="Package\Load Supplies"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{490C4DDA-8160-4A55-92ED-CE6E59D7FCC5}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -5486,6 +5504,7 @@ FROM dbo.suplliers;</property>
     <DTS:Executable
       DTS:refId="Package\Load Zones"
       DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
       DTS:Description="Data Flow Task"
       DTS:DTSID="{917E81E4-755C-4EFA-B5C9-481032B524AB}"
       DTS:ExecutableType="Microsoft.Pipeline"
@@ -5907,8 +5926,28 @@ FROM dbo.zones;</property>
           TopLeft="188.571428972848,42.8235293742282" />
         <NodeLayout
           Size="129.6,41.6"
+          Id="Package\Clear Customers"
+          TopLeft="517.261905863019,238.588235084986" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Clear Employees"
+          TopLeft="517.261905863019,417.294117337383" />
+        <NodeLayout
+          Size="129.6,41.6"
           Id="Package\Clear Families"
           TopLeft="351.428572176671,42.0588234925456" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Clear Invoices"
+          TopLeft="525.000001117587,734.752940818533" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\Clear InvoicesLines"
+          TopLeft="515.0000010963,895.658823173486" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Clear Products"
+          TopLeft="521.428572538556,573.05882318488" />
         <NodeLayout
           Size="129.6,41.6"
           Id="Package\Clear Suppliers"
@@ -5923,8 +5962,28 @@ FROM dbo.zones;</property>
           TopLeft="187.142857541235,137.647058702876" />
         <NodeLayout
           Size="129.6,41.6"
+          Id="Package\Load Customers"
+          TopLeft="517.261905863019,330.352940886903" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Load Employees"
+          TopLeft="518.690477294632,498.705882070077" />
+        <NodeLayout
+          Size="129.6,41.6"
           Id="Package\Load Families"
           TopLeft="348.571429313446,140.705882229607" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Load Invoices"
+          TopLeft="526.4285725492,818.317646677426" />
+        <NodeLayout
+          Size="145.6,41.6"
+          Id="Package\Load InvoicesLines"
+          TopLeft="514.285715380494,992.294117485518" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Load Products"
+          TopLeft="523.571429685975,655.752940898298" />
         <NodeLayout
           Size="129.6,41.6"
           Id="Package\Load Supplies"
@@ -5978,6 +6037,94 @@ FROM dbo.zones;</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 10]"
+          TopLeft="589.085715401781,697.352940898298">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.3999999202349"
+              Start="0,0"
+              End="0,29.8999999202349">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.8999999202349" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 11]"
+          TopLeft="590.514286833393,776.352940818533">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.9647058588928"
+              Start="0,0"
+              End="0,34.4647058588928">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.4647058588928" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 12]"
+          TopLeft="590.51428682275,859.917646677426">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35.7411764960594"
+              Start="0,0"
+              End="0,28.2411764960594">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.2411764960594" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 13]"
+          TopLeft="588.442858238397,937.258823173486">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,55.0352943120324"
+              Start="0,0"
+              End="0,47.5352943120324">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.5352943120324" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
           TopLeft="252.657143257041,84.4235293742283">
           <EdgeLayout.Curve>
@@ -6021,10 +6168,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Clear Customers"
-          TopLeft="517.261905863019,238.588235084986" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
           TopLeft="582.061905863019,182.305882229607">
@@ -6047,10 +6190,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Load Customers"
-          TopLeft="517.261905863019,330.352940886903" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
           TopLeft="582.061905863019,280.188235084986">
@@ -6073,10 +6212,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Clear Employees"
-          TopLeft="517.261905863019,417.294117337383" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
           TopLeft="582.061905863019,371.952940886903">
@@ -6099,10 +6234,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Load Employees"
-          TopLeft="518.690477294632,498.705882070077" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
           TopLeft="582.776191578826,458.894117337383">
@@ -6125,10 +6256,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Clear Products"
-          TopLeft="521.428572538556,573.05882318488" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 8]"
           TopLeft="584.859524916594,540.305882070077">
@@ -6151,10 +6278,6 @@ FROM dbo.zones;</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Load Products"
-          TopLeft="523.571429685975,655.752940898298" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 9]"
           TopLeft="587.300001112265,614.65882318488">
@@ -6169,110 +6292,6 @@ FROM dbo.zones;</property>
                   Capacity="5">
                   <mssgle:LineSegment
                     End="0,33.594117713418" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Clear Invoices"
-          TopLeft="525.000001117587,734.752940818533" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 10]"
-          TopLeft="589.085715401781,697.352940898298">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,37.3999999202349"
-              Start="0,0"
-              End="0,29.8999999202349">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.8999999202349" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="129.6,41.6"
-          Id="Package\Load Invoices"
-          TopLeft="526.4285725492,818.317646677426" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 11]"
-          TopLeft="590.514286833393,776.352940818533">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,41.9647058588928"
-              Start="0,0"
-              End="0,34.4647058588928">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,34.4647058588928" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="149.6,41.6"
-          Id="Package\Clear InvoicesLines"
-          TopLeft="515.0000010963,895.658823173486" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 12]"
-          TopLeft="590.51428682275,859.917646677426">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,35.7411764960594"
-              Start="0,0"
-              End="0,28.2411764960594">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,28.2411764960594" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="145.6,41.6"
-          Id="Package\Load InvoicesLines"
-          TopLeft="514.285715380494,992.294117485518" />
-        <EdgeLayout
-          Id="Package.PrecedenceConstraints[Constraint 13]"
-          TopLeft="588.442858238397,937.258823173486">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,55.0352943120324"
-              Start="0,0"
-              End="0,47.5352943120324">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,47.5352943120324" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -6346,187 +6365,6 @@ FROM dbo.zones;</property>
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\Load Families">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="226.4,41.6"
-          Id="Package\Load Families\Load Families into Staging Area"
-          TopLeft="123.076921242934,166.153843677961" />
-        <NodeLayout
-          Size="240.8,41.6"
-          Id="Package\Load Families\Extract Families from MoreRhythm"
-          TopLeft="116.769229029234,39.6153840250693" />
-        <EdgeLayout
-          Id="Package\Load Families.Paths[OLE DB Source Output]"
-          TopLeft="236.723075136084,81.2153840250693">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,84.9384596528915"
-              Start="0,0"
-              End="0,77.4384596528915">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,77.4384596528915" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Families\Extract Families from MoreRhythm">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Families\Load Families into Staging Area">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Load Supplies">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
-        <NodeLayout
-          Size="242.4,41.6"
-          Id="Package\Load Supplies\Extract Suplliers from MoreRhythm"
-          TopLeft="112.615382937285,42.0769224499281" />
-        <NodeLayout
-          Size="231.2,41.6"
-          Id="Package\Load Supplies\Load Suppliers into Staging Area"
-          TopLeft="125.714285981898,175.117646905326" />
-        <EdgeLayout
-          Id="Package\Load Supplies.Paths[OLE DB Source Output]"
-          TopLeft="237.564834459592,83.6769224499281">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,91.4407244553981"
-              Start="0,0"
-              End="0,83.9407244553981">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,83.9407244553981" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Supplies\Extract Suplliers from MoreRhythm">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Load Zones">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="216.8,41.6"
-          Id="Package\Load Zones\Load Zones into Staging Area"
-          TopLeft="114.671428807871,198.058823355806" />
-        <NodeLayout
-          Size="231.2,41.6"
-          Id="Package\Load Zones\Extract Zones from MoreRhythm"
-          TopLeft="107.471428807871,53.5294117177853" />
-        <EdgeLayout
-          Id="Package\Load Zones.Paths[OLE DB Source Output]"
-          TopLeft="223.071428807871,95.1294117177853">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,102.92941163802"
-              Start="0,0"
-              End="0,95.4294116380203">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,95.4294116380203" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Zones\Extract Zones from MoreRhythm">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Zones\Load Zones into Staging Area">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Load Supplies\Load Suppliers into Staging Area">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
     design-time-name="Package\Load Customers">
     <LayoutInfo>
       <GraphLayout
@@ -6565,14 +6403,6 @@ FROM dbo.zones;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Customers\Source Customers">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Load Customers\Destination Customers">
     <Properties>
       <Property>
@@ -6582,6 +6412,14 @@ FROM dbo.zones;</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Customers\Source Customers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -6645,45 +6483,47 @@ FROM dbo.zones;</property>
     </Properties>
   </PipelineComponentMetadata>
   <TaskHost
-    design-time-name="Package\Load Products">
+    design-time-name="Package\Load Families">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="154.4,41.6"
-          Id="Package\Load Products\Source Products"
-          TopLeft="160.19999769032,64.9999990314245" />
+          Size="226.4,41.6"
+          Id="Package\Load Families\Load Families into Staging Area"
+          TopLeft="123.076921242934,166.153843677961" />
         <NodeLayout
-          Size="175.2,41.6"
-          Id="Package\Load Products\Destination Products"
-          TopLeft="149.79999769032,178.999997332692" />
+          Size="240.8,41.6"
+          Id="Package\Load Families\Extract Families from MoreRhythm"
+          TopLeft="116.769229029234,39.6153840250693" />
         <EdgeLayout
-          Id="Package\Load Products.Paths[OLE DB Source Output]"
-          TopLeft="237.39999769032,106.599999031425">
+          Id="Package\Load Families.Paths[OLE DB Source Output]"
+          TopLeft="236.723075136084,81.2153840250693">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,72.3999983012676"
+              EndConnector="0,84.9384596528915"
               Start="0,0"
-              End="0,64.8999983012676">
+              End="0,77.4384596528915">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,64.8999983012676" />
+                    End="0,77.4384596528915" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Products\Source Products">
+    design-time-name="Package\Load Families\Extract Families from MoreRhythm">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6691,7 +6531,7 @@ FROM dbo.zones;</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Products\Destination Products">
+    design-time-name="Package\Load Families\Load Families into Staging Area">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
@@ -6742,14 +6582,6 @@ FROM dbo.zones;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load Invoices\OLE DB Source - Invoices">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Load Invoices\OLE DB Destination - Invoices">
     <Properties>
       <Property>
@@ -6759,6 +6591,14 @@ FROM dbo.zones;</property>
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Invoices\OLE DB Source - Invoices">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -6801,6 +6641,19 @@ FROM dbo.zones;</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
+    design-time-name="Package\Load InvoicesLines\OLE DB Destination - InvoicesLines">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
     design-time-name="Package\Load InvoicesLines\OLE DB Source - InvoicesLines">
     <Properties>
       <Property>
@@ -6808,8 +6661,174 @@ FROM dbo.zones;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Products">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Load Products\Source Products"
+          TopLeft="160.19999769032,64.9999990314245" />
+        <NodeLayout
+          Size="175.2,41.6"
+          Id="Package\Load Products\Destination Products"
+          TopLeft="149.79999769032,178.999997332692" />
+        <EdgeLayout
+          Id="Package\Load Products.Paths[OLE DB Source Output]"
+          TopLeft="237.39999769032,106.599999031425">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,72.3999983012676"
+              Start="0,0"
+              End="0,64.8999983012676">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,64.8999983012676" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Load InvoicesLines\OLE DB Destination - InvoicesLines">
+    design-time-name="Package\Load Products\Destination Products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Products\Source Products">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Supplies">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="242.4,41.6"
+          Id="Package\Load Supplies\Extract Suplliers from MoreRhythm"
+          TopLeft="112.615382937285,42.0769224499281" />
+        <NodeLayout
+          Size="231.2,41.6"
+          Id="Package\Load Supplies\Load Suppliers into Staging Area"
+          TopLeft="125.714285981898,175.117646905326" />
+        <EdgeLayout
+          Id="Package\Load Supplies.Paths[OLE DB Source Output]"
+          TopLeft="237.564834459592,83.6769224499281">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,91.4407244553981"
+              Start="0,0"
+              End="0,83.9407244553981">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,83.9407244553981" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Supplies\Extract Suplliers from MoreRhythm">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Supplies\Load Suppliers into Staging Area">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load Zones">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="216.8,41.6"
+          Id="Package\Load Zones\Load Zones into Staging Area"
+          TopLeft="114.671428807871,198.058823355806" />
+        <NodeLayout
+          Size="231.2,41.6"
+          Id="Package\Load Zones\Extract Zones from MoreRhythm"
+          TopLeft="107.471428807871,53.5294117177853" />
+        <EdgeLayout
+          Id="Package\Load Zones.Paths[OLE DB Source Output]"
+          TopLeft="223.071428807871,95.1294117177853">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,102.92941163802"
+              Start="0,0"
+              End="0,95.4294116380203">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,95.4294116380203" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Zones\Extract Zones from MoreRhythm">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Zones\Load Zones into Staging Area">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
